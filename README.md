@@ -1,5 +1,8 @@
 # wolfram-lang-flow-analysis
 
+ResourceObject["Example"->"Parabolic Inlet Flow in a Piecewise-Radius Pipe"]  
+https://resources.wolframcloud.com/ExampleRepository/resources/Parabolic-Inlet-Flow-in-a-Piecewise-Radius-Pipe/
+
 Axisymmetric Flow Driven by a Pressure Gradient in a Constricted Pipe | Wolfram Language Example Repository  
 https://resources.wolframcloud.com/ExampleRepository/resources/Axisymmetric-Flow-Driven-by-a-Pressure-Gradient-in-a-Constricted-Pipe/
 
