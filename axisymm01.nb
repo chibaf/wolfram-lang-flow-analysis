@@ -1,0 +1,1416 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     75457,       1408]
+NotebookOptionsPosition[     74879,       1390]
+NotebookOutlinePosition[     75271,       1406]
+CellTagsIndexPosition[     75228,       1403]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"rVel", ",", "zVel", ",", "pressure"}], "}"}], "=", 
+   RowBox[{"NDSolveValue", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"FluidFlowPDEComponent", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"u", "[", 
+               RowBox[{"r", ",", "z"}], "]"}], ",", "0", ",", 
+              RowBox[{"w", "[", 
+               RowBox[{"r", ",", "z"}], "]"}], ",", 
+              RowBox[{"p", "[", 
+               RowBox[{"r", ",", "z"}], "]"}]}], "}"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"r", ",", "\[Theta]", ",", "z"}], "}"}]}], "}"}], ",", 
+          RowBox[{"\[LeftAssociation]", 
+           RowBox[{
+            RowBox[{"\"\<DynamicViscosity\>\"", "->", "0.01"}], ",", 
+            RowBox[{"\"\<MassDensity\>\"", "->", "1"}], ",", 
+            
+            RowBox[{"\"\<RegionSymmetry\>\"", 
+             "->", "\"\<Axisymmetric\>\""}]}], "\[RightAssociation]"}]}], 
+         "]"}], "\[Equal]", 
+        RowBox[{"{", 
+         RowBox[{"0", ",", "0", ",", "0"}], "}"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"DirichletCondition", "[", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"u", "[", 
+               RowBox[{"r", ",", "z"}], "]"}], "\[Equal]", "0"}], ",", 
+             RowBox[{
+              RowBox[{"w", "[", 
+               RowBox[{"r", ",", "z"}], "]"}], "\[Equal]", 
+              RowBox[{"0.1", 
+               RowBox[{"(", 
+                RowBox[{
+                 RowBox[{"1.5", "^", "2"}], "-", 
+                 RowBox[{"r", "^", "2"}]}], ")"}]}]}]}], "}"}], ",", 
+           RowBox[{"z", "\[Equal]", "0"}]}], "]"}], ",", 
+         RowBox[{"DirichletCondition", "[", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"u", "[", 
+               RowBox[{"r", ",", "z"}], "]"}], "\[Equal]", "0"}], ",", 
+             RowBox[{
+              RowBox[{"w", "[", 
+               RowBox[{"r", ",", "z"}], "]"}], "\[Equal]", "0"}]}], "}"}], ",", 
+           RowBox[{
+            RowBox[{"r", ">", "0"}], "&&", 
+            RowBox[{"z", "!=", "0"}], "&&", 
+            RowBox[{"z", "!=", "9"}]}]}], "]"}], ",", 
+         RowBox[{"DirichletCondition", "[", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"u", "[", 
+             RowBox[{"r", ",", "z"}], "]"}], "\[Equal]", "0"}], ",", 
+           RowBox[{"z", "\[Equal]", "9"}]}], "]"}], ",", 
+         RowBox[{"DirichletCondition", "[", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"u", "[", 
+             RowBox[{"r", ",", "z"}], "]"}], "\[Equal]", "0"}], ",", 
+           RowBox[{"r", "\[Equal]", "0"}]}], "]"}], ",", 
+         RowBox[{"DirichletCondition", "[", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"p", "[", 
+             RowBox[{"r", ",", "z"}], "]"}], "\[Equal]", "0"}], ",", 
+           RowBox[{
+            RowBox[{"r", "\[Equal]", "0"}], "&&", 
+            RowBox[{"z", "\[Equal]", "9"}]}]}], "]"}]}], "}"}]}], "}"}], ",", 
+     
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"u", "[", 
+        RowBox[{"r", ",", "z"}], "]"}], ",", 
+       RowBox[{"w", "[", 
+        RowBox[{"r", ",", "z"}], "]"}], ",", 
+       RowBox[{"p", "[", 
+        RowBox[{"r", ",", "z"}], "]"}]}], "}"}], ",", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"r", ",", "z"}], "}"}], "\[Element]", 
+      GraphicsBox[
+       TagBox[
+        DynamicModuleBox[{Typeset`region = HoldComplete[
+          Region[
+           
+           Polygon[{{1.5, 3.}, {1.5, 0.}, {0., 0.}, {0., 3.}, {0., 5.}, {0., 
+            9.}, {2., 9.}, {2., 5.}, {1., 5.}, {1., 3.}}]]]}, 
+         TagBox[{
+           PolygonBox[{{1.5, 3.}, {1.5, 0.}, {0., 0.}, {0., 3.}, {0., 5.}, {
+            0., 9.}, {2., 9.}, {2., 5.}, {1., 5.}, {1., 3.}}], {}},
+          MouseAppearanceTag["LinkHand"]],
+         AllowKernelInitialization->False],
+        "RegionGraphics",
+        AutoDelete->True,
+        Editable->False,
+        Selectable->False],
+       BaseStyle->{
+         RGBColor[0.6260033081763745, 0.8359330492764128, 0.9185378316380052]},
+       DefaultBaseStyle->{FrontEnd`GraphicsHighlightColor -> Hue[0.1, 1, 0.7]},
+       ImageSize->{11., Automatic}]}], ",", 
+     InterpretationBox[
+      DynamicModuleBox[{Typeset`open = False}, 
+       TemplateBox[{"Expression", 
+         RowBox[{
+           DynamicBox[
+            FEPrivate`FrontEndResource["FEBitmaps", "IconizeEllipsis"]], 
+           "\[Rule]", 
+           DynamicBox[
+            FEPrivate`FrontEndResource["FEBitmaps", "IconizeEllipsis"]]}], 
+         GridBox[{{
+            ItemBox[
+             RowBox[{
+               TagBox["\"Head: \"", "IconizedLabel"], "\[InvisibleSpace]", 
+               TagBox["Rule", "IconizedItem"]}]]}, {
+            ItemBox[
+             RowBox[{
+               TagBox["\"Byte count: \"", "IconizedLabel"], 
+               "\[InvisibleSpace]", 
+               TagBox["536", "IconizedItem"]}]]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}}, DefaultBaseStyle -> 
+          "Column", 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], 
+         Dynamic[Typeset`open]},
+        "IconizedObject"]],
+      Method -> {
+       "FiniteElement", 
+        "InterpolationOrder" -> {$CellContext`u -> 2, $CellContext`w -> 
+          2, $CellContext`p -> 1}},
+      SelectWithContents->True,
+      Selectable->False]}], "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{4.005806046255603*^9, 4.005806046255665*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"a20895b8-4f64-4ac6-8d4c-45a153c4069c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"VectorPlot", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"rVel", ",", "zVel"}], "}"}], ",", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"r", ",", "z"}], "}"}], "\[Element]", 
+    GraphicsBox[
+     TagBox[
+      DynamicModuleBox[{Typeset`region = HoldComplete[
+        Region[
+         Polygon[{{1.5, 3.}, {1.5, 0.}, {0., 0.}, {0., 3.}, {0., 5.}, {0., 
+          9.}, {2., 9.}, {2., 5.}, {1., 5.}, {1., 3.}}]]]}, 
+       TagBox[{
+         PolygonBox[{{1.5, 3.}, {1.5, 0.}, {0., 0.}, {0., 3.}, {0., 5.}, {0., 
+          9.}, {2., 9.}, {2., 5.}, {1., 5.}, {1., 3.}}], {}},
+        MouseAppearanceTag["LinkHand"]],
+       AllowKernelInitialization->False],
+      "RegionGraphics",
+      AutoDelete->True,
+      Editable->False,
+      Selectable->False],
+     BaseStyle->{
+       RGBColor[0.6260033081763745, 0.8359330492764128, 0.9185378316380052]},
+     DefaultBaseStyle->{FrontEnd`GraphicsHighlightColor -> Hue[0.1, 1, 0.7]},
+     ImageSize->{11., Automatic}]}]}], "]"}]], "Input",
+ CellChangeTimes->{{4.0058060641748133`*^9, 4.005806064174878*^9}},
+ CellLabel->"In[2]:=",ExpressionUUID->"9bca9b75-5b07-46f1-b0db-7b09493b972a"],
+
+Cell[BoxData[
+ GraphicsBox[{{GraphicsComplexBox[CompressedData["
+1:eJyFV3k01Wv3N4WQ8Zg5zklFQpOMZe+Ukinuveita0g3FaHB1KBr6opKlEi6
+kqF0OUVSaBLFoWMskeFyyCwzx+znt3Ja637fu9a7/9nr893P89nDs5/hS3X2
+/OkwFwcHhzwnB8f/6+8yCd81P/4T/y9hj2cLiYBXsjH+O2aPH4J/x/8VDwHz
+LOGxJcxLsPMS7Pz42lSQMRvVDdzy1l9EQibAo4gmqOzTB85hBk/LSJzYmyjc
+mxgxCt5WfN5WJdxYen9zC1V7GO7UKyoc41lG4OfCSINfN3+J6wNh6ZwwpRXL
+0NgyOu9Z8xisKMhVK7bmwqwek57NQV1gw3leBdy5CfWZhDU7fQJy+AbhNlfQ
+uIIANw7kqR8ctBoByZnd24XeToKq3yOVZ8qtQLOpnUtm8KH7/pEDslodINWc
+nxLVMwKe10qlRUVGl+LhxFXG+p38Bm2wZsDOjSk3BV4FK+9q7BiEj011xjPV
+c+DMOZdgx9cGIeKHLS4dJ+YzBGHrEp01vTshwTuRb/7sPLyM0QyS3jQMF51H
+SdoRw2D6MyP/VGUPHH0asTro/jShT7gIfJNAcn3WRlcfgDuBL9RubyH21Twc
+jNlj/sHlbwjj/pLMpbsAUf7ukocN6gCjXxhKNrL52NJNmL8Mo7nefjQx74fE
+dI2H20+Pwq34ujvUX4dBDYInjuqMQ2IeT2WQyji4OZRfMtMehcYKOovjpzbw
+6JWZat7DidFXPRPTKd1QViHYT/6TD+cmrMdKVcYW10OgY+723I88vutZuJ3y
+KYveNwYkl/Vl1NgJcKOcP6uj0wisQ4+F95/gxXs2Pn8lYBW0rAx9MK9J3B8j
+P+r8XYsS7KLI0iedPGHfBVwHh/X6yLx4RuP+rg+aJVAkqP/kpRUvqt1s7WPs
+Loc/XpW2x5/gQdfYx2qOokzYu0PKBsu40bLxr4r2b6Vwb0R3i2wjJ9J+Tdyr
+I1i95G8GSL8EZCdvyPqBL1zntHlRUQZpDytit75jgZ3jrUsrHjcD5dtgHffA
+DBRqPJWmUSogWuboxYc185Cof5kcWtcK3VedONofjoOR5mNuq8xa4Ni72WtE
+cBgYBfHrRfk/gQJZb1gxbgxUhg9a5igXLvkbgMOOtqzkiNIl3Abvwv2tJ9Ma
+QNfbpMdwfxcEW2bTDPcw4Vyf6qV06c+wbSB2jrG2F5xKSloD5XsgrzXA/hGt
+B7SSRBS2Kw3Bq43+t85vbofBs/sGlXX74d/7hL1+rYTv9aCXkrwj8ggD6svL
+8+qwG7oLl30oEekHVfGQqFOin2D0D/MMN80G6MhMvRFxvhVOZdjJbVvcf6ZM
+Y97qI23A5mEzeiWGu7WYdYJm4bK0DIUy+Oe6s2UAMu3MyiqMX8Dj48vL3uEY
+/JmfYNsVNgCd1JYYn7AhuNi495VsZR94bDSO5j06BOLcPx+/u6eN0I/dEGyv
+n0ByY59vX6Ezqyzn4+FR2C3UdN+0+iNcX3uww222F5RSXrc6rW4lzK9a0uNQ
+NvTwmSe8ArcM01bqaNUPTctSCwxlZC+No4OY1YneiJFyiMr7kh96R5DQv0JL
+mN3fQrgQVPzW/3gTrHxD4rmXLYCvVYd258zmL9kFMNKsT+vqMBOUT1lvU/IU
+xldVfSSxHcVLdmFc/6V2/uLPTaC005rOkSmEHibLPp/O7AQL823LVXME8XlF
+q2+ETwcMaCNrc8JyLMtt0o1y6QXLOsrczRcrUK9AzzVFvxuMOUoVDJJEcGQw
+tXq0pRM4r0h80TATw8D/zFFFdrXAo7rnMum9EoT4xdHOaR3NRpMJb3o3efOr
+imLSZ55VN79Uw7mgDrf3/SIoUHkshyraBzOsTBpvvCie62Hyd7z4ujRfArVP
+86UdeNQNrIGZD7xa4gR+tj+2iOMqozRqg+BniLrlE9J4VAxtJZ5cazrWDB6v
+LIo8K4jzBQjzFbAhof+tY00XKHZ9jX0yIoEeW5Wc6cm1IBKx1i5KTAaNg43P
+8t6qgJuP/PoLvSVQ3Gfc1tmxHk6ENj8qSyKeRxK4k2uLWeJfDGjrHr9R5yVO
+sEthMbPxgu2VduBaV9H+Ip2EgmW3el1j+8BTJ2SjZyEJrzs+aad30cFeRihm
+yoiE+6sO7aq2ZMJInHBMSb8Y1syfU28oyl3KR2yJn92fJEyZL46LdKqGeZ68
+aw3hUjjY8Pz58uQWEPfPOlb7XJIdz5KWQVPB1EKV/irADL8NSfyS6D5k1SOf
+Xgu5008TZRmyhPhlcNX0DoqjWD9o72a6OJJkCHwKGLhGh17GVQrZ8p9frvrA
+9jcGDkl7lZUtJQl80ij3i5WaSSkd/Hk6aXI/Sf8Yz86HEnNrz+T+Xuhw3lJX
+800GhewPkSP4vkAkn35J4WppfCq9PbNxfhyOGBe3UOplMTUgTUNAbxhOOwTb
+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
+lyDUe7F+16Sk/PpkZr/nU0DF/wPSPU6U
+     "], {{
+       {Hue[0.6, 0.3, 0.95], AbsoluteThickness[2.], Opacity[0.3], EdgeForm[
+        None], GraphicsGroupBox[PolygonBox[CompressedData["
+1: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
+          "]]]}, {}, {}, {}, {}}, 
+      {RGBColor[0.368417, 0.506779, 0.709798], AbsoluteThickness[2.], 
+       LineBox[{10, 15, 1, 14, 12, 20, 11, 51, 38, 33, 92, 79, 96, 2, 87, 78, 
+        85, 3, 80, 43, 55, 24, 40, 37, 44, 4, 101, 57, 121, 130, 5, 226, 132, 
+        149, 144, 157, 173, 125, 183, 177, 219, 175, 264, 248, 262, 6, 247, 
+        232, 254, 7, 282, 252, 200, 259, 218, 230, 146, 224, 167, 141, 211, 
+        269, 8, 138, 151, 9, 120, 114, 56, 102, 124, 10}]}}], {}}, {{}, 
+    {RGBColor[0.192, 0.48, 0.64], 
+     {Arrowheads[{{0.028125, 1.}}], 
+      {LABColor[0.5146919477035421, 0.5295363540129073, 0.15400818426357724`],
+        ArrowBox[{{0.06250327757839229, -0.1373786062290191}, {
+        0.06249672242160771, 0.36887139291157933`}}]}}, 
+     {Arrowheads[{{0.028125000000000008`, 1.}}], 
+      {LABColor[0.5097610847985427, 0.5292150503441714, 0.1320410670773198], 
+       ArrowBox[{{0.18750800641829288`, -0.1373786040946105}, {
+        0.18749199358170712`, 0.36887139077717074`}}]}}, 
+     {Arrowheads[{{0.028125, 1.}}], 
+      {LABColor[0.4998935413133774, 0.5285720639167896, 0.08808091481688204], 
+       ArrowBox[{{0.3125126342536813, -0.13737860027374516`}, {
+        0.3124873657463187, 0.3688713869563054}}]}}, 
+     {Arrowheads[{{0.028125000000000004`, 1.}}], 
+      {LABColor[
+       0.4850954175394707, 0.5276077922364426, 0.022154904432662745`], 
+       ArrowBox[{{0.4375172757081129, -0.137378594720716}, {
+        0.4374827242918871, 0.36887138140327624`}}]}}, 
+     {Arrowheads[{{0.028125000000000004`, 1.}}], 
+      {LABColor[0.4653680997752395, 0.5263223256367648, -0.06573078808132522],
+        ArrowBox[{{0.5625198095050155, -0.1373785909620599}, {
+        0.5624801904949845, 0.36887137764462014`}}]}}, 
+     {Arrowheads[{{0.028125000000000004`, 1.}}], 
+      {LABColor[
+       0.4407072654300109, 0.5247153824501724, -0.17559541997430791`], 
+       ArrowBox[{{0.6875220365489453, -0.1373785872343396}, {
+        0.6874779634510547, 0.36887137391689984`}}]}}, 
+     {Arrowheads[{{0.028125000000000004`, 1.}}], 
+      {LABColor[
+       0.41111406208313633`, 0.5227870374549468, -0.3074338787516607], 
+       ArrowBox[{{0.8125227328425801, -0.1373785859874338}, {
+        0.8124772671574199, 0.36887137266999404`}}]}}, 
+     {Arrowheads[{{0.028125000000000004`, 1.}}], 
+      {LABColor[0.3796152606255246, 0.5222551471084999, -0.4008560773983111], 
+       ArrowBox[{{0.9375215216742051, -0.1373785881314208}, {
+        0.9374784783257949, 0.368871374813981}}]}}, 
+     {Arrowheads[{{0.028125, 1.}}], 
+      {LABColor[0.3447973998271738, 0.5223173174953677, -0.4840688664853586], 
+       ArrowBox[{{1.062519760489159, -0.13737859103964223`}, {
+        1.062480239510841, 0.36887137772220246`}}]}}, 
+     {Arrowheads[{{0.02812500000000001, 1.}}], 
+      {LABColor[0.3056289724101212, 0.5223872562058367, -0.5776792726043041], 
+       ArrowBox[{{1.1875153191734042`, -0.13737859727163687`}, {
+        1.1874846808265958`, 0.3688713839541971}}]}}, 
+     {Arrowheads[{{0.028125000000000008`, 1.}}], 
+      {LABColor[0.2621076442137648, 0.522464967407758, -0.681692874271731], 
+       ArrowBox[{{1.3125075090060827`, -0.137378604403313}, {
+        1.3124924909939173`, 0.36887139108587325`}}]}}, 
+     {Arrowheads[{{0.028125000000000004`, 1.}}], 
+      {LABColor[
+       0.21423557013804187`, 0.5225504472533664, -0.7961045213942717], 
+       ArrowBox[{{1.437504369869382, -0.1373786058948896}, {1.437495630130618,
+         0.36887139257744983`}}]}}, 
+     {Arrowheads[{{0.028125000000000018`, 1.}}], 
+      {LABColor[0.5130499203884108, 0.5294293566352309, 0.14669291163290787`],
+        ArrowBox[{{0.12504512139310434`, 0.3497607644076444}, {
+        0.12495487860689565`, 0.8560106015324094}}]}}, 
+     {Arrowheads[{{0.028125000000000004`, 1.}}], 
+      {LABColor[0.5056359359782341, 0.528946248417291, 0.11366342622776499`], 
+       ArrowBox[{{0.25007711984595665`, 0.3497609208689643}, {
+        0.24992288015404332`, 0.8560104450710895}}]}}, 
+     {Arrowheads[{{0.028125000000000004`, 1.}}], 
+      {LABColor[0.493279596895113, 0.5281410877068753, 0.058615627523637893`],
+        ArrowBox[{{0.3751124994304019, 0.3497611892154064}, {
+        0.3748875005695981, 0.8560101767246473}}]}}, 
+     {Arrowheads[{{0.028124999999999976`, 1.}}], 
+      {LABColor[
+       0.47596867193263187`, 0.5270130774971373, -0.018504974809024282`], 
+       ArrowBox[{{0.5001434807807131, 0.3497615064407439}, {
+        0.4998565192192868, 0.8560098594993099}}]}}, 
+     {Arrowheads[{{0.028125000000000018`, 1.}}], 
+      {LABColor[
+       0.45372889309844344`, 0.5255638945307939, -0.1175837440345351], 
+       ArrowBox[{{0.6251630867497823, 0.34976174686378086`}, {
+        0.6248369132502177, 0.8560096190762729}}]}}, 
+     {Arrowheads[{{0.028125000000000015`, 1.}}], 
+      {LABColor[0.4265537759923906, 0.523793116272966, -0.2386495683172744], 
+       ArrowBox[{{0.7501721484553581, 0.3497618683764298}, {
+        0.7498278515446419, 0.8560094975636239}}]}}, 
+     {Arrowheads[{{0.028125, 1.}}], 
+      {LABColor[
+       0.3953796893790688, 0.5222269983190025, -0.36317995213191895`], 
+       ArrowBox[{{0.8751694682788562, 0.3497618317525354}, {
+        0.8748305317211438, 0.8560095341875184}}]}}, 
+     {Arrowheads[{{0.028124999999999994`, 1.}}], 
+      {LABColor[
+       0.36271101846684756`, 0.5222853311361976, -0.4412562945619398], 
+       ArrowBox[{{1.0001548607887056`, 0.3497616422463996}, {
+        0.9998451392112944, 0.8560097236936541}}]}}, 
+     {Arrowheads[{{0.02812500000000001, 1.}}], 
+      {LABColor[0.3257009694372309, 0.5223514158701075, -0.5297082940066804], 
+       ArrowBox[{{1.1251345033830433`, 0.34976140661746324`}, {
+        1.1248654966169567`, 0.8560099593225905}}]}}, 
+     {Arrowheads[{{0.028125000000000035`, 1.}}], 
+      {LABColor[
+       0.28435542315632123`, 0.5224252420199228, -0.6285218955167727], 
+       ArrowBox[{{1.2500934830845574`, 0.34976103253375174`}, {
+        1.2499065169154426`, 0.8560103334063021}}]}}, 
+     {Arrowheads[{{0.028125000000000008`, 1.}}], 
+      {LABColor[
+       0.23867871249854877`, 0.5225068018489109, -0.7376867437585508], 
+       ArrowBox[{{1.3750524179534902`, 0.3497607928757248}, {
+        1.3749475820465098`, 0.8560105730643289}}]}}, 
+     {Arrowheads[{{0.028125000000000025`, 1.}}], 
+      {LABColor[0.5159174136593615, 0.5296162075223441, 0.1594676656521107], 
+       ArrowBox[{{0.06258135152836761, 0.8369002373217586}, {
+        0.0624186484716324, 1.3431497078757886`}}]}}, 
+     {Arrowheads[{{0.028125000000000018`, 1.}}], 
+      {LABColor[0.5108892621068896, 0.5292885643548304, 0.13706712511560074`],
+        ArrowBox[{{0.18773599372391395`, 0.8369022003300854}, {
+        0.18726400627608605`, 1.3431477448674618`}}]}}, 
+     {Arrowheads[{{0.028124999999999983`, 1.}}], 
+      {LABColor[0.5008883791152396, 0.5286368892915149, 0.09251294202913098], 
+       ArrowBox[{{0.3129033386196999, 0.8369064799641056}, {
+        0.3120966613803001, 1.3431434652334415`}}]}}, 
+     {Arrowheads[{{0.028125, 1.}}], 
+      {LABColor[
+       0.4858764808383762, 0.5276586876898933, 0.025634560904057527`], 
+       ArrowBox[{{0.43803762905637916`, 0.8369115346629261}, {
+        0.43696237094362084`, 1.3431384105346211`}}]}}, 
+     {Arrowheads[{{0.028124999999999997`, 1.}}], 
+      {LABColor[0.4659101715402928, 0.5263576479830124, -0.06331584485217688],
+        ArrowBox[{{0.563134679649073, 0.8369160858419138}, {0.561865320350927,
+         1.3431338593556335`}}]}}, 
+     {Arrowheads[{{0.028125000000000004`, 1.}}], 
+      {LABColor[0.4409877763862069, 0.5247336610357025, -0.1743457366702883], 
+       ArrowBox[{{0.6881936737932187, 0.8369192206638578}, {
+        0.6868063262067813, 1.3431307245336894`}}]}}, 
+     {Arrowheads[{{0.028124999999999983`, 1.}}], 
+      {LABColor[
+       0.41114124917270617`, 0.5227888090133513, -0.30731275958975335`], 
+       ArrowBox[{{0.8132141456514895, 0.8369203735813593}, {
+        0.8117858543485105, 1.343129571616188}}]}}, 
+     {Arrowheads[{{0.02812499999999999, 1.}}], 
+      {LABColor[
+       0.3794652432273264, 0.5222554149779056, -0.40121461080126625`], 
+       ArrowBox[{{0.938171943417258, 0.8369180335613565}, {0.936828056582742, 
+        1.3431319116361906`}}]}}, 
+     {Arrowheads[{{0.02812499999999999, 1.}}], 
+      {LABColor[0.3445293714643859, 0.5223177960838457, -0.4847094396598906], 
+       ArrowBox[{{1.0630976254619522`, 0.8369142592496613}, {
+        1.0619023745380478`, 1.3431356859478858`}}]}}, 
+     {Arrowheads[{{0.02812499999999999, 1.}}], 
+      {LABColor[0.3053136939623489, 0.5223878191635434, -0.5784327709059404], 
+       ArrowBox[{{1.1880003523921785`, 0.8369099868975243}, {
+        1.1869996476078215`, 1.343139958300023}}]}}, 
+     {Arrowheads[{{0.028124999999999994`, 1.}}], 
+      {LABColor[0.2618462155170513, 0.5224654342119454, -0.6823176746041499], 
+       ArrowBox[{{1.3128108522837085`, 0.8369038377939759}, {
+        1.3121891477162915`, 1.3431461074035713`}}]}}, 
+     {Arrowheads[{{0.02812499999999999, 1.}}], 
+      {LABColor[0.2141257809530028, 0.52255064329172, -0.7963669115609624], 
+       ArrowBox[{{1.4376096687339983`, 0.8369004536884801}, {
+        1.4373903312660017`, 1.3431494915090672`}}]}}, 
+     {Arrowheads[{{0.028125000000000035`, 1.}}], 
+      {LABColor[0.5180496051066188, 0.5297551448539329, 0.1689666317129897], 
+       ArrowBox[{{0.12565421291666898`, 1.32405638258811}, {
+        0.12434578708333104`, 1.8302721418669308`}}]}}, 
+     {Arrowheads[{{0.028124999999999994`, 1.}}], 
+      {LABColor[0.5101313243820551, 0.5292391758043161, 0.13369049365329727`],
+        ArrowBox[{{0.25129992557782327`, 1.3241068635148654`}, {
+        0.24870007442217673`, 1.8302216609401745`}}]}}, 
+     {Arrowheads[{{0.028125000000000008`, 1.}}], 
+      {LABColor[0.4970360090112789, 0.5283858621038646, 0.07535053716227948], 
+       ArrowBox[{{0.376924392801401, 1.324187437103153}, {0.373075607198599, 
+        1.8301410873518877`}}]}}, 
+     {Arrowheads[{{0.028124999999999983`, 1.}}], 
+      {LABColor[
+       0.4787901178130601, 0.5271969278555811, -0.005935363062729528], 
+       ArrowBox[{{0.502383117403362, 1.3242665341995754`}, {
+        0.49761688259663805`, 1.830061990255465}}]}}, 
+     {Arrowheads[{{0.028124999999999976`, 1.}}], 
+      {LABColor[
+       0.4554846098140663, 0.5256783001090586, -0.10976198228998252`], 
+       ArrowBox[{{0.6277279092949493, 1.3243370970132373`}, {
+        0.6222720907050507, 1.8299914274418025`}}]}}, 
+     {Arrowheads[{{0.02812500000000002, 1.}}], 
+      {LABColor[0.4272429805778002, 0.5238380260516534, -0.2355791447048782], 
+       ArrowBox[{{0.7529573543625149, 1.3243893421063104`}, {
+        0.7470426456374851, 1.8299391823487299`}}]}}, 
+     {Arrowheads[{{0.028125000000000004`, 1.}}], 
+      {LABColor[0.3951268186150045, 0.52222744984224, -0.36378429947187285`], 
+       ArrowBox[{{0.8779750702012448, 1.324393551878639}, {0.8720249297987552,
+         1.829934972576401}}]}}, 
+     {Arrowheads[{{0.028124999999999976`, 1.}}], 
+      {LABColor[0.3617822771278283, 0.5222869894864529, -0.4434759357285186], 
+       ArrowBox[{{1.0027420422283602`, 1.3243401929333518`}, {
+        0.99725795777164, 1.829988331521688}}]}}, 
+     {Arrowheads[{{0.028125, 1.}}], 
+      {LABColor[0.3244159091620379, 0.5223537104595114, -0.5327795180047051], 
+       ArrowBox[{{1.1273520901817808`, 1.3242606521732556`}, {
+        1.1226479098182192`, 1.8300678722817847`}}]}}, 
+     {Arrowheads[{{0.02812500000000001, 1.}}], 
+      {LABColor[0.2830841872257174, 0.52242751192473, -0.6315600800849133], 
+       ArrowBox[{{1.2517440706918794`, 1.3241609627869986`}, {
+        1.2482559293081206`, 1.8301675616680417`}}]}}, 
+     {Arrowheads[{{0.028124999999999987`, 1.}}], 
+      {LABColor[0.237832918563153, 0.5225083120892005, -0.7397081451526458], 
+       ArrowBox[{{1.3758795456567274`, 1.3240702081416647`}, {
+        1.3741204543432726`, 1.8302583163133752`}}]}}, 
+     {Arrowheads[{{0.02812500000000006, 1.}}], 
+      {LABColor[0.5355447526152108, 0.5308951593276444, 0.24690795008191965`],
+        ArrowBox[{{0.06380728270864146, 1.8112469206126378`}, {
+        0.061192717291358535`, 2.3173601830998964`}}]}}, 
+     {Arrowheads[{{0.028125000000000008`, 1.}}], 
+      {LABColor[0.5295645172309176, 0.5305054767090241, 0.22026585233570564`],
+        ArrowBox[{{0.19114886404572937`, 1.8117116816460204`}, {
+        0.18385113595427063`, 2.316895422066514}}]}}, 
+     {Arrowheads[{{0.028125000000000032`, 1.}}], 
+      {LABColor[0.5175408973568656, 0.5297219965653962, 0.16670032600389054`],
+        ArrowBox[{{0.3183748188042281, 1.812562877090837}, {
+        0.3066251811957719, 2.316044226621697}}]}}, 
+     {Arrowheads[{{0.028125000000000025`, 1.}}], 
+      {LABColor[
+       0.49977192950656396`, 0.5285641394783204, 0.08753913118530009], 
+       ArrowBox[{{0.44560790018636276`, 1.8138218754705446`}, {
+        0.42939209981363724`, 2.3147852282419894`}}]}}, 
+     {Arrowheads[{{0.028125, 1.}}], 
+      {LABColor[0.4759081453715318, 0.5270091334803371, -0.01877462214787412],
+        ArrowBox[{{0.572511039437214, 1.8152196459428633`}, {
+        0.552488960562786, 2.3133874577696707`}}]}}, 
+     {Arrowheads[{{0.028125000000000053`, 1.}}], 
+      {LABColor[
+       0.4467834452229542, 0.5251113169746128, -0.14852588749531223`], 
+       ArrowBox[{{0.6990978545247274, 1.8166173926223064`}, {
+        0.6759021454752726, 2.311989711090228}}]}}, 
+     {Arrowheads[{{0.028125000000000015`, 1.}}], 
+      {LABColor[0.4126782305473703, 0.522888961413443, -0.3004654692430457], 
+       ArrowBox[{{0.8248779750505394, 1.8173831664455509`}, {
+        0.8001220249494606, 2.311223937266983}}]}}, 
+     {Arrowheads[{{0.02812499999999996, 1.}}], 
+      {LABColor[
+       0.37743835680792553`, 0.522259034163862, -0.40605875884062526`], 
+       ArrowBox[{{0.9499160826374492, 1.8174219128330593`}, {
+        0.9250839173625508, 2.311185190879475}}]}}, 
+     {Arrowheads[{{0.02812500000000006, 1.}}], 
+      {LABColor[0.3398074891582514, 0.5223262274246284, -0.4959944809411415], 
+       ArrowBox[{{1.0742177675903157`, 1.8167317086275543`}, {
+        1.0507822324096843`, 2.31187539508498}}]}}, 
+     {Arrowheads[{{0.028124999999999976`, 1.}}], 
+      {LABColor[0.2996742372944789, 0.5223978889149505, -0.5919107648868699], 
+       ArrowBox[{{1.1971731992825665`, 1.814949471797999}, {
+        1.1778268007174335`, 2.313657631914535}}]}}, 
+     {Arrowheads[{{0.028125000000000046`, 1.}}], 
+      {LABColor[0.2570895984992354, 0.5224739275746448, -0.6936857299526313], 
+       ArrowBox[{{1.3185753877431157`, 1.8126592963757193`}, {
+        1.3064246122568843`, 2.3159478073368147`}}]}}, 
+     {Arrowheads[{{0.02812500000000004, 1.}}], 
+      {LABColor[0.212008004552418, 0.5225544247698207, -0.8014282817001566], 
+       ArrowBox[{{1.438501706179985, 1.8112186916497306`}, {1.436498293820015,
+         2.3173884120628037`}}]}}, 
+     {Arrowheads[{{0.028124999999999976`, 1.}}], 
+      {LABColor[0.5846060728851384, 0.5340920809414603, 0.4654773551629846], 
+       ArrowBox[{{0.13102914596322116`, 2.299776065859343}, {
+        0.11897085403677884`, 2.803109617110684}}]}}, 
+     {Arrowheads[{{0.02812500000000004, 1.}}], 
+      {LABColor[0.5743351321521798, 0.5334228084424171, 0.4197200581054556], 
+       ArrowBox[{{0.26252370719452295`, 2.304671307517573}, {
+        0.23747629280547708`, 2.7982143754524547`}}]}}, 
+     {Arrowheads[{{0.02812500000000001, 1.}}], 
+      {LABColor[0.5563264237020871, 0.5322493294376888, 0.33949081293718386`],
+        ArrowBox[{{0.39375999239262405`, 2.312810205399899}, {
+        0.35624000760737595`, 2.7900754775701286`}}]}}, 
+     {Arrowheads[{{0.02812500000000001, 1.}}], 
+      {LABColor[0.5310893367278685, 0.530604836619849, 0.22705896121396088`], 
+       ArrowBox[{{0.5250050717405423, 2.324703167041349}, {0.4749949282594576,
+         2.7781825159286786`}}]}}, 
+     {Arrowheads[{{0.028124999999999973`, 1.}}], 
+      {LABColor[0.4976526676388144, 0.5284260446607927, 0.07809776672350958], 
+       ArrowBox[{{0.6559180850644291, 2.339984278291271}, {0.5940819149355709,
+         2.7629014046787557`}}]}}, 
+     {Arrowheads[{{0.028125000000000025`, 1.}}], 
+      {LABColor[
+       0.45509669967649424`, 0.5256530232046419, -0.11149013162488751`], 
+       ArrowBox[{{0.7865489169120102, 2.359032230435833}, {0.7134510830879898,
+         2.7438534525341947`}}]}}, 
+     {Arrowheads[{{0.028124999999999952`, 1.}}], 
+      {LABColor[0.4049428358365365, 0.5223849095370074, -0.3349268455515527], 
+       ArrowBox[{{0.9159102680520945, 2.3777164690624826`}, {
+        0.8340897319479055, 2.7251692139075434`}}]}}, 
+     {Arrowheads[{{0.028125000000000015`, 1.}}], 
+      {LABColor[0.3526837662535877, 0.5223032356867652, -0.4652208806798826], 
+       ArrowBox[{{1.0438600798140694`, 2.39295875096251}, {0.9561399201859306,
+         2.7099269320075177`}}]}}, 
+     {Arrowheads[{{0.028124999999999987`, 1.}}], 
+      {LABColor[0.3034931319441779, 0.5223910699389326, -0.5827838148748775], 
+       ArrowBox[{{1.168975152882901, 2.3936058031013028`}, {1.081024847117099,
+         2.709279879868724}}]}}, 
+     {Arrowheads[{{0.028125000000000025`, 1.}}], 
+      {LABColor[0.2580494187155626, 0.5224722137302901, -0.6913918119636635], 
+       ArrowBox[{{1.2910787830869985`, 2.3785235810718097`}, {
+        1.2089212169130015`, 2.724362101898217}}]}}, 
+     {Arrowheads[{{0.02812500000000004, 1.}}], 
+      {LABColor[
+       0.22121789076048423`, 0.5225379796989452, -0.7794171557729765], 
+       ArrowBox[{{1.4060505324598955`, 2.340377637311921}, {
+        1.3439494675401045`, 2.7625080456581057`}}]}}, 
+     {Arrowheads[{{0.02812500000000001, 1.}}], 
+      {LABColor[0.1886675222501131, 0.5225961012766809, -0.8572107619122568], 
+       ArrowBox[{{1.55625, 2.5514428414850134`}, {1.44375, 
+        2.5514428414850134`}}]}}, 
+     {Arrowheads[{{0.028125000000000035`, 1.}}], 
+      {LABColor[0.6790636626065697, 0.45907632473033066`, 0.7514175747080293],
+        ArrowBox[{{0.06604061774441086, 2.7859590677342343`}, {
+        0.058959382255589145`, 3.291205194493287}}]}}, 
+     {Arrowheads[{{0.028124999999999987`, 1.}}], 
+      {LABColor[0.6762823407501273, 0.4654186140097203, 0.7498659913993996], 
+       ArrowBox[{{0.19818392053423167`, 2.7900649165674247`}, {
+        0.17681607946576833`, 3.2870993456600957`}}]}}, 
+     {Arrowheads[{{0.028125000000000053`, 1.}}], 
+      {LABColor[0.670807425611149, 0.47790314380661486`, 0.746811764889754], 
+       ArrowBox[{{0.33089496250709927`, 2.7993747335466295`}, {
+        0.29410503749290073`, 3.277789528680892}}]}}, 
+     {Arrowheads[{{0.02812500000000011, 1.}}], 
+      {LABColor[0.6617403211839797, 0.49857899585528676`, 0.7417536059951939],
+        ArrowBox[{{0.4632105406762207, 2.813445795502952}, {
+        0.4117894593237793, 3.2637184667245682`}}]}}, 
+     {Arrowheads[{{0.02812500000000001, 1.}}], 
+      {LABColor[0.6500686169765815, 0.5251941552246787, 0.7352424496579598], 
+       ArrowBox[{{0.59479420585, 2.8313305398955366`}, {0.53020579415, 
+        3.2458337223319846`}}]}}, 
+     {Arrowheads[{{0.028124999999999973`, 1.}}], 
+      {LABColor[0.6260585187783148, 0.5367931949655494, 0.6501490351784963], 
+       ArrowBox[{{0.7291686835418097, 2.868545040848656}, {0.6458313164581903,
+         3.2086192213788634`}}]}}, 
+     {Arrowheads[{{0.02812499999999999, 1.}}], 
+      {LABColor[0.5602948815168667, 0.5325079211040317, 0.3571703914502257], 
+       ArrowBox[{{0.8583283244265604, 2.8918084945159626`}, {
+        0.7666716755734396, 3.185355767711557}}]}}, 
+     {Arrowheads[{{0.028124999999999997`, 1.}}], 
+      {LABColor[
+       0.3422650365576717, 0.5223218392551928, -0.49012107663856946`], 
+       ArrowBox[{{0.9827159089753422, 2.8880112922054417`}, {
+        0.8922840910246578, 3.1891529700220778`}}]}}, 
+     {Arrowheads[{{0.028124999999999956`, 1.}}], 
+      {LABColor[0.7494202506320861, 0.2986411586473151, 0.7906665768972843], 
+       ArrowBox[{{0.1288399624574666, 3.273186921983256}, {0.1211600375425334,
+         3.778255919501758}}]}}, 
+     {Arrowheads[{{0.028124999999999966`, 1.}}], 
+      {LABColor[0.7450509575129977, 0.3086045222341351, 0.7882291307389457], 
+       ArrowBox[{{0.25739478535584803`, 3.2747932678716034`}, {
+        0.242605214644152, 3.7766495736134105`}}]}}, 
+     {Arrowheads[{{0.02812500000000004, 1.}}], 
+      {LABColor[0.7357621344757201, 0.32978596250183106`, 0.7830472842913396],
+        ArrowBox[{{0.3857240155872201, 3.2772391793425983`}, {
+        0.3642759844127799, 3.7742036621424164`}}]}}, 
+     {Arrowheads[{{0.028124999999999973`, 1.}}], 
+      {LABColor[0.7165234268704209, 0.3736562714025319, 0.7723148127757373], 
+       ArrowBox[{{0.5128864009166412, 3.2793283116238348`}, {
+        0.4871135990833588, 3.7721145298611782`}}]}}, 
+     {Arrowheads[{{0.028125000000000035`, 1.}}], 
+      {LABColor[0.6689019375943248, 0.4822482562548978, 0.7457487727031971], 
+       ArrowBox[{{0.6374313664598483, 3.2788553569228625`}, {
+        0.6125686335401517, 3.7725874845621523`}}]}}, 
+     {Arrowheads[{{0.028125000000000046`, 1.}}], 
+      {LABColor[0.5552822728463943, 0.5321812907379497, 0.33483909484056495`],
+        ArrowBox[{{0.7595585556283491, 3.2762778310983354`}, {
+        0.7404414443716509, 3.7751650103866785`}}]}}, 
+     {Arrowheads[{{0.028125000000000046`, 1.}}], 
+      {LABColor[0.3825600333432632, 0.5222498889549286, -0.3938182311478003], 
+       ArrowBox[{{0.8815019302471091, 3.2742931110556306`}, {
+        0.8684980697528909, 3.777149730429384}}]}}, 
+     {Arrowheads[{{0.028124999999999793`, 1.}}], 
+      {LABColor[0.7900231614713203, 0.20605374179327526`, 0.8133172451735978],
+        ArrowBox[{{0.0634310417303227, 3.7597703862945484`}, {
+        0.061568958269677294`, 4.2659510344479585`}}]}}, 
+     {Arrowheads[{{0.028124999999999983`, 1.}}], 
+      {LABColor[0.7841736763513613, 0.21939240904616167`, 0.8100540617145587],
+        ArrowBox[{{0.19022330862620543`, 3.7600325408072983`}, {
+        0.18477669137379457`, 4.265688879935208}}]}}, 
+     {Arrowheads[{{0.028124999999999897`, 1.}}], 
+      {LABColor[0.7714639614688066, 0.2483745594783418, 0.8029638425716225], 
+       ArrowBox[{{0.3166580953200239, 3.7604282480134605`}, {
+        0.3083419046799761, 4.265293172729046}}]}}, 
+     {Arrowheads[{{0.028124999999999796`, 1.}}], 
+      {LABColor[0.74404656598985, 0.31089485104840514`, 0.787668822654128], 
+       ArrowBox[{{0.4422581682135623, 3.7606429427797505`}, {
+        0.4327418317864377, 4.2650784779627555`}}]}}, 
+     {Arrowheads[{{0.028124999999999904`, 1.}}], 
+      {LABColor[0.6959326713330533, 0.4206096751579025, 0.7608280901837967], 
+       ArrowBox[{{0.5670348285816814, 3.76055963813388}, {0.5579651714183186, 
+        4.265161782608626}}]}}, 
+     {Arrowheads[{{0.028125000000000188`, 1.}}], 
+      {LABColor[0.6068554101611545, 0.5355418867526255, 0.5645987074851647], 
+       ArrowBox[{{0.6910387163365521, 3.76023710749444}, {0.6839612836634479, 
+        4.265484313248066}}]}}, 
+     {Arrowheads[{{0.02812499999999987, 1.}}], 
+      {LABColor[0.4558078158566393, 0.5256993607812446, -0.1083220913116083], 
+       ArrowBox[{{0.814577769859153, 3.759908454418969}, {0.810422230140847, 
+        4.265812966323538}}]}}, 
+     {Arrowheads[{{0.028125000000000146`, 1.}}], 
+      {LABColor[
+       0.28328667789000433`, 0.5224271503596412, -0.6310761384367749], 
+       ArrowBox[{{0.9382839578397105, 3.7597602951609286`}, {
+        0.9367160421602895, 4.265961125581578}}]}}, 
+     {Arrowheads[{{0.028125000000000063`, 1.}}], 
+      {LABColor[0.8077880113048292, 0.16554429252258046`, 0.82322751299037], 
+       ArrowBox[{{0.1260027446024913, 4.246915223065352}, {0.1239972553975087,
+         4.753084776934648}}]}}, 
+     {Arrowheads[{{0.028125000000000105`, 1.}}], 
+      {LABColor[0.7944655613448324, 0.19592367179534434`, 0.8157954745371051],
+        ArrowBox[{{0.2516724230941653, 4.246986904696356}, {
+        0.2483275769058347, 4.753013095303644}}]}}, 
+     {Arrowheads[{{0.02812500000000006, 1.}}], 
+      {LABColor[0.7688216460639966, 0.25439987029444683`, 0.8014898051570953],
+        ArrowBox[{{0.37693117157715095`, 4.247024220930387}, {
+        0.37306882842284905`, 4.752975779069613}}]}}, 
+     {Arrowheads[{{0.028124999999999952`, 1.}}], 
+      {LABColor[0.7236077899849364, 0.35750169363282164`, 0.7762668830962913],
+        ArrowBox[{{0.5018232894856733, 4.247008010328606}, {
+        0.49817671051432666`, 4.752991989671394}}]}}, 
+     {Arrowheads[{{0.028124999999999904`, 1.}}], 
+      {LABColor[0.6558244081314614, 0.5120691397032126, 0.7384533651667796], 
+       ArrowBox[{{0.6263728716017585, 4.246950402288023}, {0.6236271283982415,
+         4.753049597711977}}]}}, 
+     {Arrowheads[{{0.028125000000000035`, 1.}}], 
+      {LABColor[0.5284012051240036, 0.5304296732533131, 0.21508326789376891`],
+        ArrowBox[{{0.7508875231906644, 4.246906509857785}, {
+        0.7491124768093356, 4.753093490142215}}]}}, 
+     {Arrowheads[{{0.028125, 1.}}], 
+      {LABColor[0.3657682744552357, 0.5222798721337433, -0.4339496194270071], 
+       ArrowBox[{{0.8755099047310122, 4.24688540032705}, {0.8744900952689878, 
+        4.75311459967295}}]}}, 
+     {Arrowheads[{{0.028125000000000035`, 1.}}], 
+      {LABColor[0.8167969189733053, 0.14500114740169545`, 0.8282532063436999],
+        ArrowBox[{{0.062490543696193314`, 4.734014293205612}, {
+        0.06250945630380668, 5.2402642860518815`}}]}}, 
+     {Arrowheads[{{0.02812499999999999, 1.}}], 
+      {LABColor[0.8062400633243965, 0.16907410114886762`, 0.8223639774583339],
+        ArrowBox[{{0.1870671520226209, 4.734021784034553}, {
+        0.1879328479773791, 5.24025679522294}}]}}, 
+     {Arrowheads[{{0.02812500000000009, 1.}}], 
+      {LABColor[0.7837862850531225, 0.2202757831411291, 0.8098379522877179], 
+       ArrowBox[{{0.31146174897931245`, 4.734057411909172}, {
+        0.31353825102068755`, 5.240221167348322}}]}}, 
+     {Arrowheads[{{0.028125000000000105`, 1.}}], 
+      {LABColor[0.7448890868600355, 0.3089736382731694, 0.7881388298617886], 
+       ArrowBox[{{0.43540173981093916`, 4.734190458766407}, {
+        0.43959826018906084`, 5.2400881204910865`}}]}}, 
+     {Arrowheads[{{0.028125000000000046`, 1.}}], 
+      {LABColor[0.6868865168585743, 0.4412377547202499, 0.7557816183929191], 
+       ArrowBox[{{0.5584292437328653, 4.734678002043649}, {0.5665707562671347,
+         5.239600577213844}}]}}, 
+     {Arrowheads[{{0.02812499999999997, 1.}}], 
+      {LABColor[0.5935476582295751, 0.5346747303135551, 0.5053123408189463], 
+       ArrowBox[{{0.6787452398292442, 4.737098917577274}, {0.6962547601707558,
+         5.237179661680219}}]}}, 
+     {Arrowheads[{{0.02812500000000011, 1.}}], 
+      {LABColor[
+       0.44816446216630845`, 0.5252013064590164, -0.14237342257885485`], 
+       ArrowBox[{{0.7977926532510865, 4.7428196871711314`}, {
+        0.8272073467489135, 5.231458892086362}}]}}, 
+     {Arrowheads[{{0.028124999999999987`, 1.}}], 
+      {LABColor[0.2822259057582421, 0.5224290444626187, -0.6336113259998756], 
+       ArrowBox[{{0.9189145367086488, 4.748230265419784}, {0.9560854632913512,
+         5.226048313837709}}]}}, 
+     {Arrowheads[{{0.028124999999999914`, 1.}}], 
+      {LABColor[0.8003333934904553, 0.18254316754904915`, 0.8190688930355434],
+        ArrowBox[{{0.12380416795409831`, 5.221210786293256}, {
+        0.1261958320459017, 5.727346372221731}}]}}, 
+     {Arrowheads[{{0.028124999999999924`, 1.}}], 
+      {LABColor[0.7811365035622112, 0.22631811898356496`, 0.8083597498555575],
+        ArrowBox[{{0.24727477275773266`, 5.2214508283307435`}, {
+        0.2527252272422673, 5.7271063301842435`}}]}}, 
+     {Arrowheads[{{0.028125000000000035`, 1.}}], 
+      {LABColor[0.7466437457611075, 0.3049724636836565, 0.7891176807836752], 
+       ArrowBox[{{0.3701113771297489, 5.222111336548895}, {0.3798886228702511,
+         5.726445821966092}}]}}, 
+     {Arrowheads[{{0.028124999999999917`, 1.}}], 
+      {LABColor[0.69496644555819, 0.42281297405306295`, 0.760289073176048], 
+       ArrowBox[{{0.49204425529307877`, 5.223698123755263}, {
+        0.5079557447069212, 5.724859034759724}}]}}, 
+     {Arrowheads[{{0.02812499999999991, 1.}}], 
+      {LABColor[0.6159402631867388, 0.5361338716979152, 0.6050719542328269], 
+       ArrowBox[{{0.6126609576626637, 5.227318737749814}, {0.6373390423373363,
+         5.721238420765173}}]}}, 
+     {Arrowheads[{{0.028124999999999917`, 1.}}], 
+      {LABColor[
+       0.49710567673414013`, 0.5283904017747861, 0.07566090860469764], 
+       ArrowBox[{{0.7322732289940094, 5.234051732680245}, {0.7677267710059906,
+         5.714505425834742}}]}}, 
+     {Arrowheads[{{0.028124999999999917`, 1.}}], 
+      {LABColor[0.3794311649103156, 0.5222554758277713, -0.40129605612102], 
+       ArrowBox[{{0.8531396409884735, 5.2410505987776315`}, {
+        0.8968603590115265, 5.7075065597373555`}}]}}, 
+     {Arrowheads[{{0.02812500000000008, 1.}}], 
+      {LABColor[
+       0.29221562402970747`, 0.5224112069322421, -0.6097364439565236], 
+       ArrowBox[{{0.9834868080179531, 5.2323067130025045`}, {
+        1.016513191982047, 5.7162504455124825`}}]}}, 
+     {Arrowheads[{{0.028125000000000056`, 1.}}], 
+      {LABColor[
+       0.23420874878413148`, 0.5225147833666446, -0.7483697133398463], 
+       ArrowBox[{{1.1502085733158163`, 5.247995671793257}, {
+        1.0997914266841837`, 5.70056148672173}}]}}, 
+     {Arrowheads[{{0.028124999999999945`, 1.}}], 
+      {LABColor[
+       0.20672353334917962`, 0.5225638606631113, -0.8140578797739267], 
+       ArrowBox[{{1.3048285787179668`, 5.417734247275446}, {
+        1.1951714212820332`, 5.530822911239541}}]}}, 
+     {Arrowheads[{{0.028125000000000035`, 1.}}], 
+      {LABColor[
+       0.20462404114333863`, 0.5225676094931563, -0.8190755516845118], 
+       ArrowBox[{{1.4310870045829704`, 5.4935343820822125`}, {
+        1.3189129954170296`, 5.455022776432775}}]}}, 
+     {Arrowheads[{{0.02812499999999995, 1.}}], 
+      {LABColor[0.20643146254636124`, 0.522564382181504, -0.8147559130693716],
+        ArrowBox[{{1.5551396053891215`, 5.524325057205715}, {
+        1.4448603946108785`, 5.424232101309272}}]}}, 
+     {Arrowheads[{{0.028125000000000084`, 1.}}], 
+      {LABColor[0.20611971187354766`, 0.522564938840055, -0.8155009801811859],
+        ArrowBox[{{1.6782867900276868`, 5.555351110351824}, {
+        1.5717132099723132`, 5.393206048163163}}]}}, 
+     {Arrowheads[{{0.028125000000000094`, 1.}}], 
+      {LABColor[0.20252111385940702`, 0.5225713644568387, -0.824101433244458],
+        ArrowBox[{{1.7986438921140555`, 5.601385399550198}, {
+        1.7013561078859445`, 5.347171758964789}}]}}, 
+     {Arrowheads[{{0.028124999999999983`, 1.}}], 
+      {LABColor[
+       0.19685672882081656`, 0.5225814787200687, -0.8376390046723493], 
+       ArrowBox[{{1.9112797143676696`, 5.667718124631121}, {
+        1.8387202856323304`, 5.280839033883866}}]}}, 
+     {Arrowheads[{{0.028124999999999973`, 1.}}], 
+      {LABColor[0.7829590371738258, 0.22216216868982394`, 0.8093764652438351],
+        ArrowBox[{{0.06166357589668812, 5.708320854644533}, {
+        0.06333642410331189, 6.214514883127947}}]}}, 
+     {Arrowheads[{{0.02812500000000004, 1.}}], 
+      {LABColor[0.7688753966457881, 0.254277302049471, 0.8015197903619157], 
+       ArrowBox[{{0.18486807490076818`, 5.708570101893909}, {
+        0.19013192509923182`, 6.214265635878571}}]}}, 
+     {Arrowheads[{{0.028125000000000094`, 1.}}], 
+      {LABColor[0.7404018633403798, 0.31920592029296374`, 0.7856355952580474],
+        ArrowBox[{{0.30774779515540535`, 5.709197824590431}, {
+        0.31725220484459465`, 6.213637913182049}}]}}, 
+     {Arrowheads[{{0.028124999999999914`, 1.}}], 
+      {LABColor[0.6962383897508585, 0.41991254093761565`, 0.760998637721511], 
+       ArrowBox[{{0.43005052755746703`, 5.71052247400694}, {
+        0.44494947244253297`, 6.212313263765541}}]}}, 
+     {Arrowheads[{{0.028124999999999997`, 1.}}], 
+      {LABColor[0.6346998149760064, 0.5373562769705544, 0.688646225198399], 
+       ArrowBox[{{0.5517238891771905, 5.712981270949111}, {0.5732761108228095,
+         6.209854466823369}}]}}, 
+     {Arrowheads[{{0.02812499999999999, 1.}}], 
+      {LABColor[0.5374570836062839, 0.5310197701665802, 0.2554274323285704], 
+       ArrowBox[{{0.6729567439388254, 5.716899437855844}, {0.7020432560611746,
+         6.205936299916637}}]}}, 
+     {Arrowheads[{{0.02812500000000007, 1.}}], 
+      {LABColor[
+       0.43969869417569357`, 0.5246496621796158, -0.18008863005966952`], 
+       ArrowBox[{{0.79458834796635, 5.721468888405252}, {0.83041165203365, 
+        6.201366849367228}}]}}, 
+     {Arrowheads[{{0.028124999999999987`, 1.}}], 
+      {LABColor[
+       0.35460478494150877`, 0.5222998055370583, -0.46062975074699997`], 
+       ArrowBox[{{0.9173604569240923, 5.725073117685698}, {0.9576395430759077,
+         6.197762620086783}}]}}, 
+     {Arrowheads[{{0.02812500000000002, 1.}}], 
+      {LABColor[
+       0.28941901425272737`, 0.5224162005277062, -0.6164201888562575], 
+       ArrowBox[{{1.0415047114694411`, 5.726585966708849}, {
+        1.0834952885305589`, 6.1962497710636315`}}]}}, 
+     {Arrowheads[{{0.02812500000000006, 1.}}], 
+      {LABColor[0.23977627381901734`, 0.5225048420555651, -0.735063632040137],
+        ArrowBox[{{1.1692620937975926`, 5.721967068373102}, {
+        1.2057379062024074`, 6.200868669399378}}]}}, 
+     {Arrowheads[{{0.028124999999999914`, 1.}}], 
+      {LABColor[0.2048018997935658, 0.522567291910719, -0.8186504792070735], 
+       ArrowBox[{{1.312187433349516, 5.708296776832849}, {1.312812566650484, 
+        6.214538960939631}}]}}, 
+     {Arrowheads[{{0.028124999999999907`, 1.}}], 
+      {LABColor[
+       0.19529925519668478`, 0.5225842597277334, -0.8413612817227434], 
+       ArrowBox[{{1.482836598139519, 6.111252014610766}, {1.392163401860481, 
+        5.811583723161714}}]}}, 
+     {Arrowheads[{{0.028124999999999924`, 1.}}], 
+      {LABColor[
+       0.20769832186191178`, 0.5225621200915321, -0.8117281883726015], 
+       ArrowBox[{{1.5907386789334612`, 6.180334405767036}, {
+        1.5342613210665388`, 5.742501332005444}}]}}, 
+     {Arrowheads[{{0.028124999999999966`, 1.}}], 
+      {LABColor[
+       0.21145823662015353`, 0.5225554064293556, -0.8027421970856908], 
+       ArrowBox[{{1.7065675441371126`, 6.199556374858564}, {
+        1.6684324558628874`, 5.7232793629139165`}}]}}, 
+     {Arrowheads[{{0.028125000000000087`, 1.}}], 
+      {LABColor[0.2077318425808013, 0.5225620602373076, -0.8116480756819582], 
+       ArrowBox[{{1.8231214365830861`, 6.209989314540115}, {
+        1.8018785634169139`, 5.7128464232323655`}}]}}, 
+     {Arrowheads[{{0.028125000000000087`, 1.}}], 
+      {LABColor[0.19682851296358336`, 0.522581529101991, -0.8377064390328477],
+        ArrowBox[{{1.9414203944960062`, 6.213927340771284}, {
+        1.9335796055039938`, 5.7089083970011965`}}]}}, 
+     {Arrowheads[{{0.028125000000000025`, 1.}}], 
+      {LABColor[0.7512095100407928, 0.294561084009566, 0.7916647299973749], 
+       ArrowBox[{{0.1230258095947886, 6.195588103662541}, {0.1269741904052114,
+         6.701526213367433}}]}}, 
+     {Arrowheads[{{0.028124999999999966`, 1.}}], 
+      {LABColor[0.7296778524786554, 0.3436600405390004, 0.7796531174602785], 
+       ArrowBox[{{0.24588052278596026`, 6.196111874836461}, {
+        0.2541194772140397, 6.701002442193513}}]}}, 
+     {Arrowheads[{{0.028125000000000105`, 1.}}], 
+      {LABColor[0.6937957683533119, 0.4254824865616301, 0.7596360012539061], 
+       ArrowBox[{{0.3683572924922525, 6.1972033780111495`}, {
+        0.3816427075077475, 6.6999109390188245`}}]}}, 
+     {Arrowheads[{{0.028125000000000063`, 1.}}], 
+      {LABColor[0.645327483183162, 0.5360054325892547, 0.7325975691164249], 
+       ArrowBox[{{0.49045954425708504`, 6.199099537594309}, {
+        0.509540455742915, 6.698014779435665}}]}}, 
+     {Arrowheads[{{0.028124999999999897`, 1.}}], 
+      {LABColor[0.5646924192147986, 0.5327944723675676, 0.3767615315412458], 
+       ArrowBox[{{0.6122010491062361, 6.202071764506771}, {0.6377989508937639,
+         6.695042552523203}}]}}, 
+     {Arrowheads[{{0.0281250000000001, 1.}}], 
+      {LABColor[
+       0.47837171442145837`, 0.5271696639572893, -0.0077993606046451325`], 
+       ArrowBox[{{0.7337417355266292, 6.206235967612585}, {0.7662582644733708,
+         6.690878349417389}}]}}, 
+     {Arrowheads[{{0.02812499999999991, 1.}}], 
+      {LABColor[0.3960917948046042, 0.5222257267914364, -0.3614780589878799], 
+       ArrowBox[{{0.8551413328658699, 6.211731609316786}, {0.8948586671341301,
+         6.685382707713188}}]}}, 
+     {Arrowheads[{{0.028125000000000087`, 1.}}], 
+      {LABColor[
+       0.33014909827856204`, 0.5223434733404815, -0.5190775085816542], 
+       ArrowBox[{{0.9763173491529891, 6.2189603605965775`}, {
+        1.023682650847011, 6.6781539564333965`}}]}}, 
+     {Arrowheads[{{0.02812500000000002, 1.}}], 
+      {LABColor[
+       0.27529867322384016`, 0.5224414136523596, -0.6501670340940795], 
+       ArrowBox[{{1.0967748298020656`, 6.229605346664123}, {
+        1.1532251701979344`, 6.667508970365851}}]}}, 
+     {Arrowheads[{{0.028125000000000108`, 1.}}], 
+      {LABColor[0.232288172739928, 0.5225182127259717, -0.7529597853783763], 
+       ArrowBox[{{1.2144175491674951`, 6.252512465196764}, {
+        1.2855824508325049`, 6.64460185183321}}]}}, 
+     {Arrowheads[{{0.028125000000000008`, 1.}}], 
+      {LABColor[0.2012024891090348, 0.5225737189785981, -0.8272528745082728], 
+       ArrowBox[{{1.324793005616807, 6.33442024794758}, {1.425206994383193, 
+        6.562694069082394}}]}}, 
+     {Arrowheads[{{0.028125000000000053`, 1.}}], 
+      {LABColor[
+       0.19841395024601477`, 0.5225786981627275, -0.8339173303636569], 
+       ArrowBox[{{1.4540053769995471`, 6.594273603673681}, {
+        1.5459946230004529`, 6.302840713356293}}]}}, 
+     {Arrowheads[{{0.028125000000000098`, 1.}}], 
+      {LABColor[
+       0.20889151971811096`, 0.5225599895306468, -0.8088765105477617], 
+       ArrowBox[{{1.607532190944181, 6.68916783465486}, {1.642467809055819, 
+        6.207946482375114}}]}}, 
+     {Arrowheads[{{0.02812499999999994, 1.}}], 
+      {LABColor[
+       0.21064086401829407`, 0.5225568659208266, -0.8046956730421253], 
+       ArrowBox[{{1.7434492080534403`, 6.699959783608034}, {
+        1.7565507919465597`, 6.19715453342194}}]}}, 
+     {Arrowheads[{{0.02812500000000002, 1.}}], 
+      {LABColor[
+       0.20383793323238455`, 0.5225690131587413, -0.8209543067341897], 
+       ArrowBox[{{1.8732128344992716`, 6.701554367836214}, {
+        1.8767871655007284`, 6.19555994919376}}]}}, 
+     {Arrowheads[{{0.028125, 1.}}], 
+      {LABColor[0.7285676569013784, 0.346191635899487, 0.7790337857123085], 
+       ArrowBox[{{0.06142102996311373, 6.682618019481579}, {
+        0.06357897003688627, 7.188774876805889}}]}}, 
+     {Arrowheads[{{0.028124999999999966`, 1.}}], 
+      {LABColor[0.7145510275407813, 0.37815396270498686`, 0.7712144935621473],
+        ArrowBox[{{0.18419512801538204`, 6.683008712977189}, {
+        0.19080487198461796`, 7.188384183310278}}]}}, 
+     {Arrowheads[{{0.028125000000000108`, 1.}}], 
+      {LABColor[0.6867073829021567, 0.44164623652494667`, 0.7556816870397237],
+        ArrowBox[{{0.30673081442846406`, 6.683906307935098}, {
+        0.31826918557153594`, 7.187486588352369}}]}}, 
+     {Arrowheads[{{0.028125000000000074`, 1.}}], 
+      {LABColor[0.6475144951710308, 0.5310183568747241, 0.7338176117692702], 
+       ArrowBox[{{0.42906014917025526`, 6.685436910435525}, {
+        0.44593985082974474`, 7.185955985851942}}]}}, 
+     {Arrowheads[{{0.028125000000000053`, 1.}}], 
+      {LABColor[0.5802335768647335, 0.5338071614375202, 0.44599777636972876`],
+        ArrowBox[{{0.5510304997261897, 6.687889286150282}, {
+        0.5739695002738103, 7.183503610137185}}]}}, 
+     {Arrowheads[{{0.02812499999999993, 1.}}], 
+      {LABColor[0.5046668700910988, 0.5288831023856972, 0.10934621353821262`],
+        ArrowBox[{{0.6727370081780042, 6.69144481438791}, {0.7022629918219958,
+         7.179948081899558}}]}}, 
+     {Arrowheads[{{0.028124999999999994`, 1.}}], 
+      {LABColor[
+       0.4290195818868091, 0.5239537925066257, -0.22766434157606114`], 
+       ArrowBox[{{0.7941586516251755, 6.696405697892464}, {0.8308413483748245,
+         7.174987198395003}}]}}, 
+     {Arrowheads[{{0.028125000000000025`, 1.}}], 
+      {LABColor[
+       0.36251575794606006`, 0.5222856797912223, -0.4417229565612917], 
+       ArrowBox[{{0.9150999611774774, 6.703507752455986}, {0.9599000388225226,
+         7.167885143831482}}]}}, 
+     {Arrowheads[{{0.028124999999999963`, 1.}}], 
+      {LABColor[0.306604501866567, 0.5223855143112367, -0.5753478103878983], 
+       ArrowBox[{{1.0353035342675803`, 6.714123889551243}, {
+        1.0896964657324197`, 7.157269006736224}}]}}, 
+     {Arrowheads[{{0.02812499999999994, 1.}}], 
+      {LABColor[0.2599912415212542, 0.5224687464329809, -0.6867509613235205], 
+       ArrowBox[{{1.1539786833410437`, 6.732428712026163}, {
+        1.2210213166589563`, 7.1389641842613045`}}]}}, 
+     {Arrowheads[{{0.028125000000000098`, 1.}}], 
+      {LABColor[0.2235431028356006, 0.522533827826, -0.7738600256807544], 
+       ArrowBox[{{1.2696812783327314`, 6.7715469845767915`}, {
+        1.3553187216672686`, 7.099845911710676}}]}}, 
+     {Arrowheads[{{0.028125000000000042`, 1.}}], 
+      {LABColor[0.19808471938724564`, 0.522579286033705, -0.8347041741669098],
+        ArrowBox[{{1.3830102655977539`, 6.872868431052259}, {
+        1.4919897344022461`, 6.998524465235208}}]}}, 
+     {Arrowheads[{{0.028124999999999952`, 1.}}], 
+      {LABColor[
+       0.19924647161992887`, 0.5225772116217768, -0.8319276496679017], 
+       ArrowBox[{{1.5134768555799272`, 7.059817657758228}, {
+        1.6115231444200728`, 6.811575238529239}}]}}, 
+     {Arrowheads[{{0.02812500000000006, 1.}}], 
+      {LABColor[0.20647826140345565`, 0.5225642986179828, -0.814644066352324],
+        ArrowBox[{{1.66135135184653, 7.159808678220223}, {1.71364864815347, 
+        6.7115842180672445`}}]}}, 
+     {Arrowheads[{{0.028124999999999917`, 1.}}], 
+      {LABColor[
+       0.20544144242309764`, 0.5225661499504783, -0.8171220071894608], 
+       ArrowBox[{{1.8012314328995822`, 7.183690214968512}, {
+        1.8237685671004178`, 6.687702681318956}}]}}, 
+     {Arrowheads[{{0.0281249999999999, 1.}}], 
+      {LABColor[
+       0.19629858731270305`, 0.5225824753313678, -0.8389729324476471], 
+       ArrowBox[{{1.9343026636673846`, 7.188412198924363}, {
+        1.9406973363326154`, 6.682980697363105}}]}}, 
+     {Arrowheads[{{0.02812499999999996, 1.}}], 
+      {LABColor[0.6950783972090596, 0.4225576890512658, 0.7603515263266823], 
+       ArrowBox[{{0.12268727652832132`, 7.169924775860176}, {
+        0.12731272347167868`, 7.675746699684785}}]}}, 
+     {Arrowheads[{{0.028125000000000042`, 1.}}], 
+      {LABColor[0.675386669879718, 0.46746102551491897`, 0.7493663340262934], 
+       ArrowBox[{{0.2452641342881023, 7.170609470230481}, {0.2547358657118977,
+         7.67506200531448}}]}}, 
+     {Arrowheads[{{0.02812500000000001, 1.}}], 
+      {LABColor[0.6442149998547284, 0.5379763030935956, 0.7310366110815408], 
+       ArrowBox[{{0.36768242448164057`, 7.171861753726734}, {
+        0.38231757551835943`, 7.673809721818227}}]}}, 
+     {Arrowheads[{{0.028124999999999917`, 1.}}], 
+      {LABColor[0.5875183868130367, 0.5342818524211329, 0.47845178632643215`],
+        ArrowBox[{{0.4898860309917962, 7.173836048714952}, {
+        0.5101139690082038, 7.671835426830009}}]}}, 
+     {Arrowheads[{{0.02812500000000004, 1.}}], 
+      {LABColor[0.5223043422312039, 0.5300323909818369, 0.18792159168920775`],
+        ArrowBox[{{0.6118087688363403, 7.176769503014773}, {
+        0.6381912311636597, 7.668901972530188}}]}}, 
+     {Arrowheads[{{0.028125000000000105`, 1.}}], 
+      {LABColor[0.4535738121310932, 0.525553789183166, -0.11827463361081723`],
+        ArrowBox[{{0.7334093156422252, 7.18097123691725}, {0.7665906843577748,
+         7.664700238627711}}]}}, 
+     {Arrowheads[{{0.028125, 1.}}], 
+      {LABColor[
+       0.38850379805830704`, 0.5222392758344406, -0.37961295752457397`], 
+       ArrowBox[{{0.8546623590335823, 7.1868347464326074`}, {
+        0.8953376409664177, 7.658836729112354}}]}}, 
+     {Arrowheads[{{0.028124999999999935`, 1.}}], 
+      {LABColor[
+       0.33395074408063274`, 0.5223366851638149, -0.5099917823751103], 
+       ArrowBox[{{0.9752903951481283, 7.195441074151493}, {
+        1.0247096048518716`, 7.650230401393468}}]}}, 
+     {Arrowheads[{{0.02812500000000007, 1.}}], 
+      {LABColor[0.2863591168097395, 0.5224216642467127, -0.6237331769236749], 
+       ArrowBox[{{1.0950034172358096`, 7.208706297176284}, {
+        1.1549965827641904`, 7.636965178368677}}]}}, 
+     {Arrowheads[{{0.028125000000000087`, 1.}}], 
+      {LABColor[0.2469900190264616, 0.5224919612719665, -0.7178231742776316], 
+       ArrowBox[{{1.2132502204036666`, 7.231201442714619}, {
+        1.2867497795963334`, 7.614470032830342}}]}}, 
+     {Arrowheads[{{0.028125000000000105`, 1.}}], 
+      {LABColor[0.2167017139529038, 0.5225460437342665, -0.7902105721274587], 
+       ArrowBox[{{1.329253134864927, 7.275548405276277}, {1.420746865135073, 
+        7.570123070268684}}]}}, 
+     {Arrowheads[{{0.02812499999999999, 1.}}], 
+      {LABColor[0.19628570703004436`, 0.522582498330258, -0.8390037156209865],
+        ArrowBox[{{1.4447724047415569`, 7.374794107441236}, {
+        1.5552275952584431`, 7.470877368103725}}]}}, 
+     {Arrowheads[{{0.028124999999999966`, 1.}}], 
+      {LABColor[0.1975225813332613, 0.5225802897811922, -0.8360476534689529], 
+       ArrowBox[{{1.5751227540980732`, 7.539863672621745}, {
+        1.6748772459019268`, 7.305807802923216}}]}}, 
+     {Arrowheads[{{0.028124999999999928`, 1.}}], 
+      {LABColor[
+       0.20185527925568775`, 0.5225725533637374, -0.8256927416469768], 
+       ArrowBox[{{1.7221523309189677`, 7.642764223857741}, {
+        1.7778476690810323`, 7.20290725168722}}]}}, 
+     {Arrowheads[{{0.028124999999999935`, 1.}}], 
+      {LABColor[0.1989332537807672, 0.5225777709000837, -0.8326762232273001], 
+       ArrowBox[{{1.8644597578622124`, 7.671477161035893}, {
+        1.8855402421377876`, 7.174194314509068}}]}}, 
+     {Arrowheads[{{0.028124999999999883`, 1.}}], 
+      {LABColor[0.672552965021724, 0.4739227645258788, 0.7477855284287455], 
+       ArrowBox[{{0.06135906724190117, 7.65690210186011}, {
+        0.06364093275809883, 8.163047952942344}}]}}, 
+     {Arrowheads[{{0.02812499999999992, 1.}}], 
+      {LABColor[0.6603740884790953, 0.5016944364567654, 0.7409914418264938], 
+       ArrowBox[{{0.18404239181881524`, 7.65732868213828}, {
+        0.19095760818118476`, 8.162621372664175}}]}}, 
+     {Arrowheads[{{0.02812499999999985, 1.}}], 
+      {LABColor[0.6340118080934622, 0.5373114452362848, 0.6855811373821321], 
+       ArrowBox[{{0.3066107866606937, 7.658241163486492}, {0.3183892133393063,
+         8.161708891315962}}]}}, 
+     {Arrowheads[{{0.028125000000000185`, 1.}}], 
+      {LABColor[0.5875389374085107, 0.5342831915339511, 0.47854333974167057`],
+        ArrowBox[{{0.42894438818668573`, 7.659795099885802}, {
+        0.44605561181331427`, 8.160154954916653}}]}}, 
+     {Arrowheads[{{0.028125000000000146`, 1.}}], 
+      {LABColor[0.5323206280517214, 0.5306850697204765, 0.23254439476233155`],
+        ArrowBox[{{0.5511623411077763, 7.662045037656978}, {
+        0.5738376588922237, 8.157905017145477}}]}}, 
+     {Arrowheads[{{0.028125000000000226`, 1.}}], 
+      {LABColor[
+       0.47212015707269683`, 0.5267623015239445, -0.0356502044676163], 
+       ArrowBox[{{0.6731468590855286, 7.665229221759415}, {0.7018531409144714,
+         8.15472083304304}}]}}, 
+     {Arrowheads[{{0.02812499999999984, 1.}}], 
+      {LABColor[0.4097778604578818, 0.522699968215214, -0.313386690308574], 
+       ArrowBox[{{0.7946620648768813, 7.669914870245769}, {0.8303379351231187,
+         8.150035184556685}}]}}, 
+     {Arrowheads[{{0.02812499999999989, 1.}}], 
+      {LABColor[0.357240057891827, 0.5222951000228462, -0.45433159206713003`],
+        ArrowBox[{{0.9157743877654909, 7.676492221762411}, {
+        0.9592256122345091, 8.143457833040044}}]}}, 
+     {Arrowheads[{{0.028124999999999803`, 1.}}], 
+      {LABColor[0.3101996226571751, 0.5223790949033448, -0.5667556676992958], 
+       ArrowBox[{{1.0363335380874377`, 7.6859049041979945`}, {
+        1.0886664619125623`, 8.13404515060446}}]}}, 
+     {Arrowheads[{{0.02812499999999989, 1.}}], 
+      {LABColor[
+       0.26984677016730657`, 0.5224511485101142, -0.6631967851690751], 
+       ArrowBox[{{1.155995413381565, 7.700276788685375}, {1.219004586618435, 
+        8.11967326611708}}]}}, 
+     {Arrowheads[{{0.02812499999999997, 1.}}], 
+      {LABColor[
+       0.23708543454514758`, 0.5225096467883896, -0.7414945912038968], 
+       ArrowBox[{{1.2743892598052042`, 7.723801484351881}, {
+        1.3506107401947958`, 8.096148570450573}}]}}, 
+     {Arrowheads[{{0.028124999999999855`, 1.}}], 
+      {LABColor[
+       0.21210773643601868`, 0.5225542466896733, -0.8011899279355935], 
+       ArrowBox[{{1.3912246793092888`, 7.766069474352783}, {
+        1.4837753206907112`, 8.053880580449672}}]}}, 
+     {Arrowheads[{{0.02812499999999995, 1.}}], 
+      {LABColor[0.1954890365571764, 0.5225839208562366, -0.8409077146177825], 
+       ArrowBox[{{1.507661056931918, 7.853634591928053}, {1.617338943068082, 
+        7.966315462874402}}]}}, 
+     {Arrowheads[{{0.028124999999999917`, 1.}}], 
+      {LABColor[
+       0.19436447099991047`, 0.5225859288680487, -0.8435953649899087], 
+       ArrowBox[{{1.6357255943637583`, 8.008921158076111}, {
+        1.7392744056362417`, 7.811028896726343}}]}}, 
+     {Arrowheads[{{0.028125, 1.}}], 
+      {LABColor[
+       0.19673809511188958`, 0.5225816905511063, -0.8379225327689411], 
+       ArrowBox[{{1.7841957919603484`, 8.128720129567595}, {
+        1.8408042080396516`, 7.691229925234859}}]}}, 
+     {Arrowheads[{{0.028124999999999973`, 1.}}], 
+      {LABColor[
+       0.19293758801595942`, 0.5225884766945117, -0.8470055375298897], 
+       ArrowBox[{{1.9295239866015284`, 8.160542434764825}, {
+        1.9454760133984716`, 7.65940762003763}}]}}, 
+     {Arrowheads[{{0.02812500000000013, 1.}}], 
+      {LABColor[0.6455325895297835, 0.5355377255598435, 0.7327119893814421], 
+       ArrowBox[{{0.12334718292812358`, 8.144098612797073}, {
+        0.12665281707187642`, 8.650130021262875}}]}}, 
+     {Arrowheads[{{0.02812499999999991, 1.}}], 
+      {LABColor[0.6221927253936858, 0.5365412930934051, 0.6329268292615758], 
+       ArrowBox[{{0.2468285055868766, 8.144391972361866}, {0.2531714944131234,
+         8.649836661698082}}]}}, 
+     {Arrowheads[{{0.028125000000000185`, 1.}}], 
+      {LABColor[0.5854339488515389, 0.534146026790369, 0.46916556323528114`], 
+       ArrowBox[{{0.3695890218950677, 8.145163186306284}, {0.3804109781049323,
+         8.649065447753664}}]}}, 
+     {Arrowheads[{{0.028125000000000105`, 1.}}], 
+      {LABColor[0.538102805670815, 0.5310618465479996, 0.2583041402262747], 
+       ArrowBox[{{0.49246932954851214`, 8.146268013635524}, {
+        0.5075306704514879, 8.647960620424424}}]}}, 
+     {Arrowheads[{{0.028125000000000015`, 1.}}], 
+      {LABColor[
+       0.4841025610105615, 0.5275430959649353, 0.017731703840819818`], 
+       ArrowBox[{{0.6149019436276543, 8.148101550109493}, {0.6350980563723457,
+         8.646127083950455}}]}}, 
+     {Arrowheads[{{0.028125000000000167`, 1.}}], 
+      {LABColor[
+       0.42807128833321534`, 0.5238920000366911, -0.23188901300175546`], 
+       ArrowBox[{{0.7368796942797761, 8.15097130661609}, {0.7631203057202239, 
+        8.643257327443859}}]}}, 
+     {Arrowheads[{{0.02812500000000013, 1.}}], 
+      {LABColor[
+       0.3761206270641715, 0.5222613870875075, -0.40920806108741714`], 
+       ArrowBox[{{0.8583603207723522, 8.155317982488238}, {0.8916396792276478,
+         8.63891065157171}}]}}, 
+     {Arrowheads[{{0.02812500000000002, 1.}}], 
+      {LABColor[0.3306083035255765, 0.522342653388675, -0.5179800330765165], 
+       ArrowBox[{{0.9793772358822328, 8.161614905081885}, {
+        1.0206227641177672`, 8.632613728978063}}]}}, 
+     {Arrowheads[{{0.028124999999999886`, 1.}}], 
+      {LABColor[0.29030129866612225`, 0.522414625130423, -0.6143115772091542],
+        ArrowBox[{{1.0995851703755488`, 8.1712990918192}, {
+        1.1504148296244512`, 8.622929542240747}}]}}, 
+     {Arrowheads[{{0.028125000000000157`, 1.}}], 
+      {LABColor[
+       0.25651388612206055`, 0.5224749555602933, -0.6950616511470468], 
+       ArrowBox[{{1.2189299598540573`, 8.186107253444593}, {
+        1.2810700401459427`, 8.608121380615355}}]}}, 
+     {Arrowheads[{{0.028125000000000094`, 1.}}], 
+      {LABColor[0.2293524886351446, 0.5225234546510161, -0.7599759103394225], 
+       ArrowBox[{{1.337419312713941, 8.208771471471863}, {1.412580687286059, 
+        8.585457162588085}}]}}, 
+     {Arrowheads[{{0.028125000000000035`, 1.}}], 
+      {LABColor[
+       0.20929346991295894`, 0.5225592718128278, -0.8079158714958367], 
+       ArrowBox[{{1.4548020610135801`, 8.24643426383632}, {
+        1.5451979389864199`, 8.547794370223627}}]}}, 
+     {Arrowheads[{{0.028124999999999876`, 1.}}], 
+      {LABColor[
+       0.19581443192263379`, 0.5225833398338736, -0.8401300374344389], 
+       ArrowBox[{{1.5718052976130164`, 8.314826290600282}, {
+        1.6781947023869836`, 8.479402343459666}}]}}, 
+     {Arrowheads[{{0.028125000000000046`, 1.}}], 
+      {LABColor[0.1910518706909256, 0.5225918438104956, -0.8515122991300528], 
+       ArrowBox[{{1.6945005023835025`, 8.438325145126568}, {
+        1.8054994976164975`, 8.35590348893338}}]}}, 
+     {Arrowheads[{{0.028124999999999872`, 1.}}], 
+      {LABColor[
+       0.19204338379917177`, 0.5225900733756639, -0.8491426368572506], 
+       ArrowBox[{{1.8417700880515206`, 8.601348662576704}, {
+        1.9082299119484794`, 8.192879971483244}}]}}, 
+     {Arrowheads[{{0.028124999999999855`, 1.}}], 
+      {LABColor[0.6572179437956567, 0.5088914397606472, 0.7392307605162382], 
+       ArrowBox[{{0.06532209406201087, 8.63144737597328}, {
+        0.059677905937989134`, 9.137059837344161}}]}}, 
+     {Arrowheads[{{0.028125000000000174`, 1.}}], 
+      {LABColor[0.6355480921323281, 0.5374115521967536, 0.6924253210804713], 
+       ArrowBox[{{0.19255010293217306`, 8.632150812252185}, {
+        0.18244989706782694`, 9.136356401065257}}]}}, 
+     {Arrowheads[{{0.028124999999999904`, 1.}}], 
+      {LABColor[0.5976804235756012, 0.5349440285465998, 0.5237239134804806], 
+       ArrowBox[{{0.3198143085023916, 8.633277694128413}, {0.3051856914976084,
+         9.135229519189028}}]}}, 
+     {Arrowheads[{{0.028125000000000122`, 1.}}], 
+      {LABColor[0.5505146783935138, 0.5318706259276986, 0.3135993426793774], 
+       ArrowBox[{{0.4447691481063086, 8.633251126167742}, {0.4302308518936914,
+         9.135256087149699}}]}}, 
+     {Arrowheads[{{0.0281249999999999, 1.}}], 
+      {LABColor[0.4977636571080086, 0.5284332769291259, 0.07859222757614412], 
+       ArrowBox[{{0.5665983445758973, 8.631801357802273}, {0.5584016554241027,
+         9.136705855515169}}]}}, 
+     {Arrowheads[{{0.028124999999999883`, 1.}}], 
+      {LABColor[
+       0.44329204951438067`, 0.5248838115112108, -0.1640801424302994], 
+       ArrowBox[{{0.6899765411360003, 8.631374055901777}, {0.6850234588639997,
+         9.137133157415665}}]}}, 
+     {Arrowheads[{{0.028125000000000025`, 1.}}], 
+      {LABColor[
+       0.39100594182707266`, 0.5222348080342215, -0.37363297033059834`], 
+       ArrowBox[{{0.8119959746340226, 8.631138768525483}, {0.8130040253659774,
+         9.137368444791958}}]}}, 
+     {Arrowheads[{{0.028125000000000133`, 1.}}], 
+      {LABColor[
+       0.3461841430073862, 0.5223148413420939, -0.48075462588794704`], 
+       ArrowBox[{{0.9336063661629477, 8.631735750181704}, {0.9413936338370523,
+         9.136771463135737}}]}}, 
+     {Arrowheads[{{0.02812499999999996, 1.}}], 
+      {LABColor[0.3058708974323102, 0.5223868242271947, -0.5771010849906858], 
+       ArrowBox[{{1.05505615053766, 8.63335483223976}, {1.06994384946234, 
+        9.135152381077681}}]}}, 
+     {Arrowheads[{{0.028125000000000018`, 1.}}], 
+      {LABColor[0.2713246317816844, 0.5224485096567729, -0.6596647764816577], 
+       ArrowBox[{{1.1756177103411438`, 8.636840607258167}, {
+        1.1993822896588562`, 9.131666606059275}}]}}, 
+     {Arrowheads[{{0.028124999999999963`, 1.}}], 
+      {LABColor[
+       0.24311863326113803`, 0.5224988739755395, -0.7270755751942246], 
+       ArrowBox[{{1.2952981384620472`, 8.643255248142545}, {
+        1.3297018615379528`, 9.125251965174897}}]}}, 
+     {Arrowheads[{{0.028124999999999872`, 1.}}], 
+      {LABColor[
+       0.22145197129855765`, 0.5225375617273272, -0.7788577160487241], 
+       ArrowBox[{{1.413160839025494, 8.6560513459405}, {1.461839160974506, 
+        9.11245586737694}}]}}, 
+     {Arrowheads[{{0.028124999999999865`, 1.}}], 
+      {LABColor[0.20601347773549894`, 0.522565128530556, -0.815754873979386], 
+       ArrowBox[{{1.5291791784009834`, 8.680319418018561}, {
+        1.5958208215990166`, 9.08818779529888}}]}}, 
+     {Arrowheads[{{0.02812499999999998, 1.}}], 
+      {LABColor[
+       0.19618987908551125`, 0.5225826694395751, -0.8392327391840153], 
+       ArrowBox[{{1.6451366127616056`, 8.71772892406116}, {
+        1.7298633872383944`, 9.050778289256282}}]}}, 
+     {Arrowheads[{{0.028124999999999994`, 1.}}], 
+      {LABColor[
+       0.19070649915057297`, 0.5225924605020954, -0.8523377182823229], 
+       ArrowBox[{{1.7643461891698555`, 8.753422500642884}, {
+        1.8606538108301445`, 9.015084712674557}}]}}, 
+     {Arrowheads[{{0.028125000000000046`, 1.}}], 
+      {LABColor[0.1888523199018469, 0.5225957713040393, -0.8567691055995221], 
+       ArrowBox[{{1.8812500024983219`, 8.884329048620543}, {
+        1.9937499975016781`, 8.884178164696898}}]}}}}},
+  AspectRatio->1,
+  Axes->{False, False},
+  AxesLabel->{None, None},
+  AxesOrigin->{0, 0},
+  DefaultBaseStyle->{"PlotGraphics", "Graphics"},
+  DisplayFunction->Identity,
+  Frame->True,
+  FrameLabel->{{None, None}, {None, None}},
+  FrameTicks->{{Automatic, Automatic}, {Automatic, Automatic}},
+  GridLines->{None, None},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  ImagePadding->All,
+  Method->{
+   "VectorLengthFunction" -> 
+    Function[{System`VectorPlotsDump`m, System`VectorPlotsDump`vrange}, 
+      System`VectorPlotsDump`min = Min[System`VectorPlotsDump`vrange]; 
+      System`VectorPlotsDump`max = Max[System`VectorPlotsDump`vrange]; 
+      System`VectorPlotsDump`imin = If[
+         NumericQ[System`VectorPlotsDump`min], System`VectorPlotsDump`min, 
+         Min[System`VectorPlotsDump`m], 
+         Min[System`VectorPlotsDump`m]]; System`VectorPlotsDump`imax = If[
+         NumericQ[System`VectorPlotsDump`max], System`VectorPlotsDump`max, 
+         Max[System`VectorPlotsDump`m], 
+         Max[System`VectorPlotsDump`m]]; Map[If[
+         Or[# > System`VectorPlotsDump`imax, # < 
+          System`VectorPlotsDump`imin], #, System`VectorPlotsDump`imax]& , 
+        System`VectorPlotsDump`m]], "DefaultBoundaryStyle" -> Automatic, 
+    "DefaultGraphicsInteraction" -> {
+     "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+      "Effects" -> {
+       "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+        "Droplines" -> {
+         "freeformCursorMode" -> True, 
+          "placement" -> {"x" -> "All", "y" -> "None"}}}}, 
+    "TransparentPolygonMesh" -> True},
+  PlotInteractivity:>True,
+  PlotRange->{{0., 2.}, {0., 9.}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {
+     Scaled[0.02], 
+     Scaled[0.02]}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellChangeTimes->{4.005806066079402*^9},
+ CellLabel->"Out[2]=",ExpressionUUID->"b418b71c-a77d-4ece-9ba0-32d5db0cf2b4"]
+}, Open  ]]
+},
+WindowSize->{808, 746},
+WindowMargins->{{12, Automatic}, {Automatic, 24}},
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (May 19, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"d95f3743-6f65-4ca7-821a-8ad28469dd60"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 5759, 150, 231, "Input",ExpressionUUID->"a20895b8-4f64-4ac6-8d4c-45a153c4069c"],
+Cell[CellGroupData[{
+Cell[6338, 174, 1151, 28, 57, "Input",ExpressionUUID->"9bca9b75-5b07-46f1-b0db-7b09493b972a"],
+Cell[7492, 204, 67371, 1183, 382, "Output",ExpressionUUID->"b418b71c-a77d-4ece-9ba0-32d5db0cf2b4"]
+}, Open  ]]
+}
+]
+*)
+
