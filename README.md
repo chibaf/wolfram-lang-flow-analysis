@@ -1,1 +1,14 @@
 # wolfram-lang-flow-analysis
+
+Cylindrical—Wolfram Documentation  
+https://reference.wolfram.com/language/VectorAnalysis/ref/Cylindrical.html
+
+Cylindrical Coordinates -- from Wolfram MathWorld  
+https://mathworld.wolfram.com/CylindricalCoordinates.html
+
+FluidFlowPDEComponent: Navier-Stokes equation—Wolfram Documentation  
+https://reference.wolfram.com/language/ref/FluidFlowPDEComponent.html
+
+Axisymmetric Flow Driven by a Pressure Gradient in a Constricted Pipe | Wolfram Language Example Repository  
+https://resources.wolframcloud.com/ExampleRepository/resources/Parabolic-Inlet-Flow-in-a-Piecewise-Radius-Pipe/
+
