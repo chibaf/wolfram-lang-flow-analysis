@@ -1,0 +1,352 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     12521,        344]
+NotebookOptionsPosition[     11886,        327]
+NotebookOutlinePosition[     12276,        343]
+CellTagsIndexPosition[     12233,        340]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"*", "PDE"}], "**)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{"cs", "=", "\"\<Cylindrical\>\""}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"stokesEqns", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{"Simplify", "[", 
+          RowBox[{"Laplacian", "[", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"ur", "[", 
+               RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], ",", 
+              RowBox[{"u\[Phi]", "[", 
+               RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], ",", 
+              RowBox[{"uz", "[", 
+               RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}]}], "}"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"r", ",", "\[Phi]", ",", "z"}], "}"}], ",", "cs"}], 
+           "]"}], "]"}], "-", 
+         RowBox[{"Simplify", "[", 
+          RowBox[{"Grad", "[", 
+           RowBox[{
+            RowBox[{"pp", "[", 
+             RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"r", ",", "\[Phi]", ",", "z"}], "}"}], ",", "cs"}], 
+           "]"}], "]"}]}], "==", 
+        RowBox[{"{", 
+         RowBox[{"0", ",", "0", ",", "0"}], "}"}]}], ",", 
+       RowBox[{
+        RowBox[{"Simplify", "[", 
+         RowBox[{"Div", "[", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"ur", "[", 
+              RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], ",", 
+             RowBox[{"u\[Phi]", "[", 
+              RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], ",", 
+             RowBox[{"uz", "[", 
+              RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}]}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"r", ",", "\[Phi]", ",", "z"}], "}"}], ",", "cs"}], "]"}],
+          "]"}], "==", "0"}]}], "}"}]}], ";"}]}]}]], "Input",
+ CellChangeTimes->{{4.005804934166068*^9, 4.005804934166103*^9}, 
+   4.005805010648774*^9},
+ CellLabel->"In[1]:=",ExpressionUUID->"5f3ad8b6-312c-4af7-91a7-55987b81e2c3"],
+
+Cell[BoxData[
+ RowBox[{"\n", 
+  RowBox[{"(*", 
+   RowBox[{"*", "boundary", " ", "conditions"}], "**)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"u0r", ",", "u0\[Phi]", ",", "u0z"}], "}"}], "=", 
+     RowBox[{
+      RowBox[{"TransformedField", "[", 
+       RowBox[{
+        RowBox[{"\"\<Cartesian\>\"", "->", "cs"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"1", ",", "0", ",", "0"}], "}"}], ",", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"xx", ",", "yy", ",", "zz"}], "}"}], "->", 
+         RowBox[{"{", 
+          RowBox[{"r", ",", "\[Phi]", ",", "z"}], "}"}]}]}], "]"}], "/.", " ", 
+      RowBox[{"z", "->", "1"}]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"boundaryConditions", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"DirichletCondition", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"ur", "[", 
+             RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], "==", "u0r"}], ",", 
+           RowBox[{
+            RowBox[{"u\[Phi]", "[", 
+             RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], "==", 
+            "u0\[Phi]"}], ",", 
+           RowBox[{
+            RowBox[{"uz", "[", 
+             RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], "==", "u0z"}]}], 
+          "}"}], ",", 
+         RowBox[{
+          RowBox[{"z", "==", "1"}], "\[And]", 
+          RowBox[{
+           RowBox[{"-", "\[Pi]"}], "<", "\[Phi]", "<", "\[Pi]"}]}]}], "]"}], ",", 
+       RowBox[{"DirichletCondition", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"ur", "[", 
+             RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], "==", "0"}], ",", 
+           
+           RowBox[{
+            RowBox[{"u\[Phi]", "[", 
+             RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], "==", "0"}], ",", 
+           
+           RowBox[{
+            RowBox[{"uz", "[", 
+             RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], "==", "0"}], ",", 
+           
+           RowBox[{
+            RowBox[{"pp", "[", 
+             RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], "==", "0"}]}], 
+          "}"}], ",", 
+         RowBox[{
+          RowBox[{"z", "==", 
+           RowBox[{"-", "1"}]}], "\[And]", 
+          RowBox[{
+           RowBox[{"-", "\[Pi]"}], "<", "\[Phi]", "<", "\[Pi]"}]}]}], "]"}], ",", 
+       RowBox[{"DirichletCondition", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"ur", "[", 
+             RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], "==", "0"}], ",", 
+           
+           RowBox[{
+            RowBox[{"u\[Phi]", "[", 
+             RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], "==", "0"}], ",", 
+           
+           RowBox[{
+            RowBox[{"uz", "[", 
+             RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], "==", "0"}], ",", 
+           
+           RowBox[{
+            RowBox[{"pp", "[", 
+             RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], "==", "0"}]}], 
+          "}"}], ",", 
+         RowBox[{
+          RowBox[{"r", "==", "1"}], "\[And]", 
+          RowBox[{
+           RowBox[{"-", "\[Pi]"}], "<", "\[Phi]", "<", "\[Pi]"}]}]}], "]"}], ",", 
+       RowBox[{"PeriodicBoundaryCondition", "[", 
+        RowBox[{
+         RowBox[{"ur", "[", 
+          RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], ",", 
+         RowBox[{"\[Phi]", "==", 
+          RowBox[{"-", "\[Pi]"}]}], ",", 
+         RowBox[{"TranslationTransform", "[", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", 
+            RowBox[{"2", " ", "\[Pi]"}], ",", "0"}], "}"}], "]"}]}], "]"}], ",", 
+       RowBox[{"PeriodicBoundaryCondition", "[", 
+        RowBox[{
+         RowBox[{"u\[Phi]", "[", 
+          RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], ",", 
+         RowBox[{"\[Phi]", "==", 
+          RowBox[{"-", "\[Pi]"}]}], ",", 
+         RowBox[{"TranslationTransform", "[", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", 
+            RowBox[{"2", " ", "\[Pi]"}], ",", "0"}], "}"}], "]"}]}], "]"}], ",", 
+       RowBox[{"PeriodicBoundaryCondition", "[", 
+        RowBox[{
+         RowBox[{"uz", "[", 
+          RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], ",", 
+         RowBox[{"\[Phi]", "==", 
+          RowBox[{"-", "\[Pi]"}]}], ",", 
+         RowBox[{"TranslationTransform", "[", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", 
+            RowBox[{"2", " ", "\[Pi]"}], ",", "0"}], "}"}], "]"}]}], "]"}], ",", 
+       RowBox[{"PeriodicBoundaryCondition", "[", 
+        RowBox[{
+         RowBox[{"pp", "[", 
+          RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], ",", 
+         RowBox[{"\[Phi]", "==", 
+          RowBox[{"-", "\[Pi]"}]}], ",", 
+         RowBox[{"TranslationTransform", "[", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", 
+            RowBox[{"2", " ", "\[Pi]"}], ",", "0"}], "}"}], "]"}]}], "]"}]}], 
+      "}"}]}], ";"}]}]}]], "Input",
+ CellChangeTimes->{{4.005804934166068*^9, 4.005804934166103*^9}, {
+  4.005805010648774*^9, 4.00580501895815*^9}},
+ CellLabel->"In[3]:=",ExpressionUUID->"dc93bff3-a0b9-4059-9a87-7a3de7a233be"],
+
+Cell[BoxData[
+ RowBox[{"\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{"*", "solve"}], "**)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"AbsoluteTiming", "[", 
+    RowBox[{
+     RowBox[{"solFEM", "=", 
+      RowBox[{
+       RowBox[{"NDSolve", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"stokesEqns", ",", "boundaryConditions"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"ur", ",", "u\[Phi]", ",", "uz", ",", "pp"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"r", ",", "0", ",", "1"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Phi]", ",", 
+           RowBox[{"-", "\[Pi]"}], ",", 
+           RowBox[{"\[Pi]", "+", 
+            RowBox[{"\[Pi]", "/", "4"}]}]}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"z", ",", 
+           RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", 
+         RowBox[{"Method", "->", 
+          RowBox[{"{", 
+           RowBox[{"\"\<FiniteElement\>\"", ",", 
+            RowBox[{"\"\<InterpolationOrder\>\"", "->", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"ur", "->", "2"}], ",", 
+               RowBox[{"u\[Phi]", "->", "2"}], ",", 
+               RowBox[{"uz", "->", "2"}], ",", 
+               RowBox[{"pp", "->", "1"}]}], "}"}]}]}], "}"}]}]}], "]"}], "[", 
+       
+       RowBox[{"[", "1", "]"}], "]"}]}], ";"}], "]"}], "[", 
+   RowBox[{"[", "1", "]"}], "]"}]}]], "Input",
+ CellChangeTimes->{{4.005804934166068*^9, 4.005804934166103*^9}, {
+  4.005805010648774*^9, 4.005805041347612*^9}},
+ CellLabel->"In[5]:=",ExpressionUUID->"d9953dd1-4e45-4cef-af00-13d7c2be6a41"],
+
+Cell[BoxData[
+ RowBox[{"\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{"*", "plot"}], "**)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"field", "[", 
+      RowBox[{"xx_", ",", "yy_", ",", "zz_"}], "]"}], "=", 
+     RowBox[{"TransformedField", "[", 
+      RowBox[{
+       RowBox[{"cs", "->", "\"\<Cartesian\>\""}], ",", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"ur", "[", 
+           RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], ",", 
+          RowBox[{"u\[Phi]", "[", 
+           RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], ",", 
+          RowBox[{"uz", "[", 
+           RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}]}], "}"}], "/.", " ", 
+        "solFEM"}], ",", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"r", ",", "\[Phi]", ",", "z"}], "}"}], "->", 
+        RowBox[{"{", 
+         RowBox[{"xx", ",", "yy", ",", "zz"}], "}"}]}]}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"ppCart", "[", 
+      RowBox[{"xx_", ",", "yy_", ",", "zz_"}], "]"}], "=", 
+     RowBox[{"TransformedField", "[", 
+      RowBox[{
+       RowBox[{"cs", "->", "\"\<Cartesian\>\""}], ",", 
+       RowBox[{
+        RowBox[{"pp", "[", 
+         RowBox[{"r", ",", "\[Phi]", ",", "z"}], "]"}], "/.", " ", "solFEM"}],
+        ",", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"r", ",", "\[Phi]", ",", "z"}], "}"}], "->", 
+        RowBox[{"{", 
+         RowBox[{"xx", ",", "yy", ",", "zz"}], "}"}]}]}], "]"}]}], ";"}], "\n", 
+   RowBox[{"DensityPlot3D", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"field", "[", 
+       RowBox[{"x", ",", "y", ",", "z"}], "]"}], "[", 
+      RowBox[{"[", "1", "]"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", 
+       RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"z", ",", 
+       RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", 
+     RowBox[{"PlotRange", "->", "All"}], ",", 
+     RowBox[{"PlotLegends", "->", "Automatic"}], ",", 
+     RowBox[{"AxesLabel", "->", 
+      RowBox[{"{", 
+       RowBox[{"\"\<x\>\"", ",", "\"\<y\>\"", ",", "\"\<z\>\""}], "}"}]}], ",", 
+     RowBox[{"PlotLabel", "->", "\"\<x-component of flow\>\""}]}], 
+    "]"}]}]}]], "Input",
+ CellChangeTimes->{{4.005804934166068*^9, 4.005804934166103*^9}, {
+  4.005805010648774*^9, 
+  4.005805041347612*^9}},ExpressionUUID->"69a8d3b5-e09b-49e3-895e-\
+e1442fcae4e0"]
+},
+WindowSize->{808, 746},
+WindowMargins->{{4, Automatic}, {Automatic, 4}},
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (May 19, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"f04cb0ca-4dd6-4f45-9cd7-3ce621af7334"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 2057, 54, 111, "Input",ExpressionUUID->"5f3ad8b6-312c-4af7-91a7-55987b81e2c3"],
+Cell[2614, 76, 5146, 137, 315, "Input",ExpressionUUID->"dc93bff3-a0b9-4059-9a87-7a3de7a233be"],
+Cell[7763, 215, 1603, 40, 151, "Input",ExpressionUUID->"d9953dd1-4e45-4cef-af00-13d7c2be6a41"],
+Cell[9369, 257, 2513, 68, 192, "Input",ExpressionUUID->"69a8d3b5-e09b-49e3-895e-e1442fcae4e0"]
+}
+]
+*)
+
